@@ -20,13 +20,14 @@ This repository holds the data, evaluation outputs and measurement records that 
 | `website/` | Website (React), Cloudflare Worker server with the exported HGB model, video analysis (`camera/`), training script for the final pooled model (`scripts/train-porcupine-pooled.py`) and tests | 3, 5, Appendix C |
 | `prototype/SPOT_Prototype_1203/` | Board A and B sketches, `hardware/spot_bridge_1203.py`, `measure/` wrapper and raw loop logs of 15 Dec 2026 | 3, 6, 7.2, Appendices B and C |
 | `measurement/` | Measurement procedure (Korean) and the 15 Dec 2026 trial sheet | 6, 7.2 |
-| `appendix_B/` | Local runtime trace, 3 Dec 2026 (recorded video → server) | Appendix B, Table B1 |
+| `appendix_B/` | `local_runtime_trace_from_report.csv`: local runtime trace, 3 Dec 2026 (recorded video → server) | Appendix B |
 
 ## Notes on each item
 
 **Field labels (`data/field_labels/`)**
-- `field_labels_1128_jung_jiwon.csv`: Jung Jiwon's blind labels for all 102 scenes (3 marked uncertain and excluded, leaving 99). The report cites this file as `field_labels_1128_1.csv`.
-- `field_labels_1128_2_chang_hyukjun.csv`: Chang Hyukjun's independent labels for 20 of the 102 scenes (8 visible, 12 hidden). Only the binary visible/hidden label was recorded, not counts or zones.
+- `field_labels_1128_1.csv`: Jung Jiwon's blind labels for all 102 scenes (3 marked uncertain and excluded, leaving 99).
+- `field_labels_1128_2.csv`: Chang Hyukjun's independent labels for 20 of the 102 scenes (8 visible, 12 hidden). Only the binary visible/hidden label was recorded, not counts or zones.
+- `real_detect_compare.csv`: for each scene, the human label beside the detector's boxes, with and without the rock area.
 - `double_labelling_comparison.csv`: both labels side by side. Agreement 20 of 20 (100%); Cohen's kappa = 1.00.
 
 **Synthetic 30-day test (`evaluation/synthetic_30day/`)**
@@ -38,6 +39,7 @@ This repository holds the data, evaluation outputs and measurement records that 
 - Run `python field_eval_deployed.py` inside the folder. It rebuilds the 70 field pairs from the labels, scores the exported five-state model (`porcupine_predictor_v2_nocrowd.js`), and writes the results and the moving-block bootstrap CIs (10,000 resamples; block lengths 1, 5, 10 and 20 minutes).
 - Result: accuracy 60.0%, Brier 0.217; persistence 0.357; constant 29.6% 0.204. The script reproduces the saved CSVs exactly.
 - `field_eval_deployed_X.csv` holds the 32 model inputs and the target for each of the 70 field pairs.
+- Appendix D, 28 November model: `evaluation_persistence_brier.csv` (Table D3, Brier by horizon; written by `evaluate_v2.py` as `eval_v2_metrics.csv`) and `assumption_shift_test.csv` (Table D4, simulator assumptions changed one at a time; written by `assumption_shift_test.py` as `assumption_shift_results.csv`). Both scripts run inside this folder.
 
 **Final pooled model (`website/scripts/train-porcupine-pooled.py`)**
 - Reproduce from the repository root:

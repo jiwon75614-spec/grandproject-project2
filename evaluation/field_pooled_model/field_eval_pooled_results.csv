@@ -1,0 +1,5 @@
+﻿method,n,accuracy_pct,brier,brier_4dp,f1,tp,fp,fn,tn
+Final model: HGB pooled (no crowd),70,67.1,0.212,0.2123,0.08,1,4,19,46
+First model: HGB five-state (no crowd),70,60.0,0.217,0.2165,0.125,2,10,18,40
+Persistence (now = later),70,64.3,0.357,0.3571,0.324,6,11,14,39
+Constant (training mean 29.6%),70,71.4,0.204,0.2042,0.0,0,0,20,50

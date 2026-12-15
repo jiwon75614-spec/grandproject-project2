@@ -1,0 +1,13 @@
+﻿baseline,block_min,diff_brier,diff_brier_4dp,ci_95_low,ci_95_high,ci_95_low_4dp,ci_95_high_4dp,excludes_zero
+Persistence,10,-0.145,-0.1448,-0.287,-0.015,-0.2874,-0.0149,True
+Persistence,5,-0.145,-0.1448,-0.279,-0.018,-0.2787,-0.0176,True
+Persistence,20,-0.145,-0.1448,-0.274,-0.068,-0.2745,-0.0681,True
+Persistence,1 (i.i.d.),-0.145,-0.1448,-0.232,-0.061,-0.232,-0.0614,True
+Constant (29.6%),10,0.008,0.0081,-0.015,0.035,-0.0147,0.0349,False
+Constant (29.6%),5,0.008,0.0081,-0.015,0.032,-0.0151,0.0318,False
+Constant (29.6%),20,0.008,0.0081,-0.007,0.038,-0.0072,0.0385,False
+Constant (29.6%),1 (i.i.d.),0.008,0.0081,-0.015,0.031,-0.0148,0.0308,False
+First model (five-state),10,-0.004,-0.0042,-0.025,0.013,-0.0254,0.0134,False
+First model (five-state),5,-0.004,-0.0042,-0.023,0.013,-0.0233,0.0131,False
+First model (five-state),20,-0.004,-0.0042,-0.026,0.004,-0.0262,0.0036,False
+First model (five-state),1 (i.i.d.),-0.004,-0.0042,-0.017,0.008,-0.0167,0.0085,False

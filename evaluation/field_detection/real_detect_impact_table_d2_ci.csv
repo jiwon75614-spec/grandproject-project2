@@ -1,0 +1,3 @@
+﻿metric,block_min,resamples,diff,ci_95_low,ci_95_high
+"Mean absolute probability gap (pp), rock excluded - all detections",10,10000,-6.4,-10.05,-2.94
+"Brier score, rock excluded - all detections",10,10000,0.0112,-0.0197,0.0576

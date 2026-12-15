@@ -1,4 +1,4 @@
-﻿idx,segment,real_time,image,visible_count,visible_zone_1,hidden_zone_1,uncertain,ai_boxes,ai_top,human,ai,결과,porc_boxes,ai_porc,결과_포큐파인,바위_박스
+idx,segment,real_time,image,visible_count,visible_zone_1,hidden_zone_1,uncertain,ai_boxes,ai_top,human,ai,결과,porc_boxes,ai_porc,결과_포큐파인,바위_박스
 0,짧은영상1,14:42:00,c1_0000.jpg,0,,덤불 뒤,0,0,0.0,0,0,둘 다 없음,0,0,둘 다 없음,0
 1,짧은영상1,14:43:00,c1_0060.jpg,0,,덤불 뒤,0,0,0.0,0,0,둘 다 없음,0,0,둘 다 없음,0
 2,짧은영상2,14:43:28,c2_0000.jpg,0,,덤불 뒤,0,0,0.0,0,0,둘 다 없음,0,0,둘 다 없음,0

@@ -1,0 +1,4 @@
+﻿current_state_source,pairs,gap_vs_human_pp,gap_ge_10pp,brier,brier_4dp,f1
+Human labels (reference),70,,,0.217,0.2165,0.125
+All saved detections,70,11.9,30/70,0.196,0.1956,0.511
+Rock detections excluded,70,5.5,8/70,0.207,0.2068,0.16

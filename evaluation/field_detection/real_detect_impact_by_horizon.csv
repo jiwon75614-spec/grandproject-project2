@@ -1,0 +1,6 @@
+﻿horizon_min,pairs,brier_human,brier_rock_excluded,gap_pp_rock_excluded,ge_10pp_rock_excluded,brier_all_detections,gap_pp_all_detections,ge_10pp_all_detections
+5,80,0.2341,0.2177,6.91,12,0.2485,17.41,34
+10,70,0.2165,0.2068,5.48,8,0.1956,11.87,30
+15,65,0.2266,0.2221,4.07,4,0.2291,5.59,9
+20,60,0.2234,0.2257,3.56,4,0.218,4.5,2
+30,50,0.2072,0.2075,3.13,0,0.2048,4.48,1

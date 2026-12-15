@@ -18,7 +18,8 @@ This repository holds the data, evaluation outputs and measurement records that 
 | `data/synthetic/` | Simulated training data, v2 (90 days, one row per minute) | 4.1, 5.1 |
 | `evaluation/synthetic_30day/` | 30-day rolling-origin script and daily results; 60/30-day fixed-split results | 4.3, 5.4, 6.1, Appendix F |
 | `evaluation/model_eval_1128/` | 28 November model: Brier by horizon, simulator-assumption stress test, calibration bins and reliability diagram | Appendix D (Tables D3, D4) |
-| `evaluation/field_detection/` | Detector output against human labels for the 102 field scenes, with and without the rock area | 6.2, 7.4, Appendix D |
+| `evaluation/field_detection/` | Detector output against human labels for the 102 field scenes, with and without the rock area; effect of detector errors on the forecasts | 6.2, 7.4, Appendix D (Tables D2, D5) |
+| `evaluation/field_pooled_model/` | Field evaluation of the final pooled model on the 70 field pairs, with block-bootstrap CIs (−0.145 [−0.287, −0.015] against persistence) | 1, 5.3 (Table 4), 5.4 (Table 5) |
 | `evaluation/field_first_model/` | Re-runnable field evaluation of the first (five-state) model on the 70 field pairs, with block-bootstrap CIs | 5.3 (Table 4, "First model" row) |
 | `website/` | Website (React), Cloudflare Worker server with the exported HGB model, video analysis (`camera/`), training script for the final pooled model (`scripts/train-porcupine-pooled.py`) and tests | 3, 5, Appendix C |
 | `prototype/SPOT_Prototype_1203/` | Board A and B sketches, `hardware/spot_bridge_1203.py`, `measure/` wrapper and raw loop logs of 15 Dec 2026 | 3, 6, 7.2, Appendices B and C |
@@ -43,6 +44,13 @@ This repository holds the data, evaluation outputs and measurement records that 
 **28 November model checks (`evaluation/model_eval_1128/`)**
 - `evaluation_persistence_brier.csv` (Table D3) and `assumption_shift_test.csv` (Table D4); `calibration_bins.csv` and `calibration_reliability_en.png` give the reliability diagram (forecasts of 70–80% averaged 74% and were followed by a visible porcupine 57% of the time). `README.txt` describes each file.
 - The scripts that wrote Tables D3 and D4 (`evaluate_v2.py`, `assumption_shift_test.py`) are in `evaluation/field_first_model/`, next to the modules they import.
+
+**Final pooled model on the field pairs (`evaluation/field_pooled_model/`)**
+- Run `python evaluation/field_pooled_model/field_eval_pooled.py` from the repository root. It scores the 70 field pairs with the deployed model (`website/shared/porcupine-hgb-model.json`) and writes the results, per-pair forecasts and moving-block bootstrap CIs (10,000 resamples; block lengths 1, 5, 10 and 20 minutes).
+- Result: accuracy 67.1%, Brier 0.212, F1 0.080 (TP 1, FP 4, FN 19, TN 46). Final − persistence −0.145 [−0.287, −0.015]; final − constant +0.008 [−0.015, +0.035]; final − first model −0.004 [−0.025, +0.013]. A clean re-run reproduced the saved results and CIs exactly.
+
+**Detector errors and the forecast (`evaluation/field_detection/`)**
+- Run `python evaluation/field_detection/field_detect_impact_table_d2.py` from the repository root. With the first (five-state) model on the 70 field pairs, it compares forecasts made from human-labelled animal states with forecasts made from the detector's states, with and without the rock area (Table D2: Brier 0.217 / 0.196 / 0.207), and writes the per-scene detector table (Table D5: agreement 57.6% → 90.9%). A clean re-run reproduced all four output files exactly.
 
 **Field evaluation of the first model (`evaluation/field_first_model/`)**
 - Run `python field_eval_deployed.py` inside the folder. It rebuilds the 70 field pairs from the labels, scores the exported five-state model (`porcupine_predictor_v2_nocrowd.js`), and writes the results and the moving-block bootstrap CIs (10,000 resamples; block lengths 1, 5, 10 and 20 minutes).

@@ -59,7 +59,7 @@ Training and the 30-day rolling-origin evaluation are described under "Notes on 
 | Non-ML baselines (persistence, constant 29.6%) | Live shadow log: `spot_looplog.py` (`shadow_pct`, `CONSTANT_PCT`); evaluation: `evaluation/field_pooled_model/field_eval_pooled.py`, `evaluation/synthetic_30day/rolling_origin_30day.py` |
 | Model training | `website/scripts/train-porcupine-pooled.py` (final model); `evaluation/synthetic_30day/rolling_origin_30day.py` |
 | Exported model | `website/shared/porcupine-hgb-model.json`, run by `website/worker/porcupine-native.mjs` |
-| Decision logic | Bridge: `prototype/SPOT_Prototype_1203/hardware/spot_bridge_1203.py`; LED rules and fail-safe: `arduino/spot_board_a_1203/spot_board_a_1203.ino`; server guards (0 °C rule, range): `website/worker/porcupine-native.mjs`, `website/worker/porcupine-service.mjs` |
+| Decision logic | Bridge: `prototype/SPOT_Prototype_1203/hardware/spot_bridge_1203.py`; LED rules and fail-safe: `arduino/spot_board_a_1203/spot_board_a_1203.ino`; server guards (0 °C rule, 30-minute range): `website/worker/porcupine-service.mjs` |
 | Arduino and bridge | `prototype/SPOT_Prototype_1203/arduino/`, `prototype/SPOT_Prototype_1203/hardware/` |
 
 ## Contents

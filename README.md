@@ -141,6 +141,7 @@ python website/scripts/train-porcupine-pooled.py data/synthetic/SPOT_porcupine_s
 - `measurement/results/README_1215_summary_ko.md`: a Korean summary of the six logs and the values taken from them.
 - `measurement/results/trial_sheet_20261215.xlsx`: the operator's trial sheet with notes on where each value came from. Its rows 1–27 come from a run without the logger (`run_spot_1203.bat`).
 - The phone recording of the five replays is kept on the team drive, not here, because the zoo footage shows part of a person.
+- Fail-safe after stopping the bridge: Board A turns an enclosure LED yellow 15 s after its last state message. The LEDs were seen to turn yellow, but the delay was not timed reliably (the stopwatch readings in the trial sheet are shorter than the firmware allows), so it is reported as qualitative evidence only.
 
 ## Privacy
 

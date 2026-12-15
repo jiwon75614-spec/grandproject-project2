@@ -1,0 +1,42 @@
+{
+  "original_cached": {
+    "samples": 59,
+    "legacy_boolean_matches": 49,
+    "legacy_boolean_accuracy": 0.8305,
+    "decided": 59,
+    "unknown": 0,
+    "decided_matches": 49,
+    "decision_accuracy": 0.8305,
+    "hidden_location_correct": 0,
+    "hidden_location_samples": 13
+  },
+  "uploaded_patch_cached": {
+    "samples": 59,
+    "legacy_boolean_matches": 49,
+    "legacy_boolean_accuracy": 0.8305,
+    "decided": 59,
+    "unknown": 0,
+    "decided_matches": 49,
+    "decision_accuracy": 0.8305,
+    "hidden_location_correct": 8,
+    "hidden_location_samples": 13
+  },
+  "current_cut_reset_and_unknown": {
+    "samples": 59,
+    "legacy_boolean_matches": 45,
+    "legacy_boolean_accuracy": 0.7627,
+    "decided": 24,
+    "unknown": 35,
+    "decided_matches": 24,
+    "decision_accuracy": 1.0,
+    "hidden_location_correct": 0,
+    "hidden_location_samples": 13
+  },
+  "limitations": [
+    "Same edited video, not independent validation",
+    "Provisional AI-labelled reference, not human-verified",
+    "Cached MegaDetector boxes; no detector rerun or new model weights",
+    "Unknowns are reported separately; they are not counted as correct",
+    "Future HGB prediction accuracy was not measured"
+  ]
+}

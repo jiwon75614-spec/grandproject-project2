@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "animal_ids": [
+    "african_porcupine",
+    "japanese_macaque",
+    "rock_hyrax"
+  ],
+  "visibility": [
+    "VISIBLE",
+    "INVISIBLE",
+    "UNKNOWN"
+  ],
+  "official_status": [
+    "OPEN",
+    "CLOSED",
+    "UNKNOWN"
+  ],
+  "data_source": [
+    "AI",
+    "SIMULATED",
+    "FIXED_DEMO",
+    "NOT_CONNECTED",
+    "EXTERNAL_TEST"
+  ],
+  "stale_seconds": 90,
+  "prediction_features": [
+    "animal_id",
+    "visible_now",
+    "ratio_5m",
+    "ratio_10m",
+    "state_duration_min",
+    "transitions_10m",
+    "hour",
+    "eta_min"
+  ],
+  "prediction_status": [
+    "VALIDATED_MODEL",
+    "MODEL_NOT_CONNECTED",
+    "INSUFFICIENT_DATA",
+    "DATA_UNAVAILABLE",
+    "RULE_BASED_ESTIMATE"
+  ],
+  "prediction_unavailable_probability": null,
+  "external_visibility": [
+    "VISIBLE",
+    "HIDDEN",
+    "UNKNOWN"
+  ],
+  "poll_interval_ms": 2000,
+  "prediction_rules_endpoint": "/api/prediction/rules",
+  "prediction_scenario_endpoint": "/api/prediction/scenario"
+}

@@ -1,0 +1,13 @@
+**
+!analysis-server/
+!analysis-server/run.py
+!backend/
+!backend/spot_porcupine/
+!backend/spot_porcupine/camera_upload.py
+!camera/
+!camera/requirements.txt
+!camera/live_camera.py
+!camera/recorded_video.py
+!camera/tracker.py
+!camera/tracking_monitor.py
+!camera/run_pipeline.py

@@ -6,7 +6,7 @@ This repository holds the data, evaluation outputs and measurement records that 
 
 - Website: https://wander-to-wonder-seoul.gladswift1024.chatgpt.site/
 - Physical map code (Arduino sketches, laptop bridge, measurement wrapper and logs): `prototype/SPOT_Prototype_1203/`
-- Website, server and model-training code: to be added by the team
+- Website, server, video analysis and model-training code: `website/`
 
 ## Contents
 
@@ -17,6 +17,7 @@ This repository holds the data, evaluation outputs and measurement records that 
 | `data/synthetic/` | Simulated training data, v2 (90 days, one row per minute) | 4.1, 5.1 |
 | `evaluation/synthetic_30day/` | 30 synthetic forecast days against both baselines | 5, 6.1 |
 | `evaluation/field_first_model/` | Re-runnable field evaluation of the first (five-state) model on the 70 field pairs, with block-bootstrap CIs | 5.3 (Table 4, "First model" row) |
+| `website/` | Website (React), Cloudflare Worker server with the exported HGB model, video analysis (`camera/`), training script for the final pooled model (`scripts/train-porcupine-pooled.py`) and tests | 3, 5, Appendix C |
 | `prototype/SPOT_Prototype_1203/` | Board A and B sketches, `hardware/spot_bridge_1203.py`, `measure/` wrapper and raw loop logs of 15 Dec 2026 | 3, 6, 7.2, Appendices B and C |
 | `measurement/` | Measurement procedure (Korean) and the 15 Dec 2026 trial sheet | 6, 7.2 |
 | `appendix_B/` | Local runtime trace, 3 Dec 2026 (recorded video → server) | Appendix B, Table B1 |
@@ -36,7 +37,20 @@ This repository holds the data, evaluation outputs and measurement records that 
 **Field evaluation of the first model (`evaluation/field_first_model/`)**
 - Run `python field_eval_deployed.py` inside the folder. It rebuilds the 70 field pairs from the labels, scores the exported five-state model (`porcupine_predictor_v2_nocrowd.js`), and writes the results and the moving-block bootstrap CIs (10,000 resamples; block lengths 1, 5, 10 and 20 minutes).
 - Result: accuracy 60.0%, Brier 0.217; persistence 0.357; constant 29.6% 0.204. The script reproduces the saved CSVs exactly.
-- The final pooled model (Brier 0.212) comes from `SPOT_Pooled_Model_Reproducibility.zip` — to be added by the team.
+- `field_eval_deployed_X.csv` holds the 32 model inputs and the target for each of the 70 field pairs.
+
+**Final pooled model (`website/scripts/train-porcupine-pooled.py`)**
+- Reproduce from the repository root:
+
+```
+python website/scripts/train-porcupine-pooled.py data/synthetic/SPOT_porcupine_synthetic_dataset_v2.csv out \
+  --field-pairs evaluation/field_first_model/field_eval_deployed_pairs.csv \
+  --field-features evaluation/field_first_model/field_eval_deployed_X.csv
+```
+
+- It trains on synthetic days 1–72, scores the locked days 73–90 and the 70 field pairs, then refits on all 90 days and writes the exported model, metrics and parity cases to `out/`.
+- The report's numbers (field Brier 0.212, synthetic 10-minute Brier 0.151) were produced with scikit-learn 1.8.0. Use that version to match them. A check with scikit-learn 1.9.1 gave the same field accuracy (67.1%), F1 (0.080) and confusion matrix (TP 1, FP 4, FN 19), the same baselines (0.357 and 0.204), and slightly different Brier scores (field 0.209, synthetic 0.148).
+- The website runs the exported trees in `website/shared/porcupine-hgb-model.json` through the Worker (`website/worker/porcupine-native.mjs`).
 
 **Physical map and measurement (`prototype/SPOT_Prototype_1203/`, `measurement/`)**
 - `arduino/spot_board_a_1203/` reports firmware `spot-board-a-1207` (the colour scale re-fitted after the 7 Dec demo); `arduino/spot_board_b_1203/` reports `spot-board-b-1203`.

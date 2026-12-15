@@ -1,0 +1,24 @@
+{
+  "nearby_walk_minutes": 10,
+  "viewing_hours": {
+    "open": 10,
+    "close": 17
+  },
+  "input_provider": "DEMO",
+  "now": {
+    "weather": "흐림",
+    "temp": 14,
+    "humidity": 65,
+    "light": 15000
+  },
+  "forecast": {
+    "weather": "흐림",
+    "temp": 14
+  },
+  "integration_notes": {
+    "now": "아두이노 온도·습도·조도 센서와 현재 날씨 입력으로 교체",
+    "forecast": "도착 시점 기상청 단기예보 API로 교체. 현재는 가정값이며 기상청 실측값으로 표시하지 않음",
+    "nearby_walk_minutes": "기존 상태 유지 기준 10분. 현재 보임 상태인 경우에만 적용",
+    "current_visibility": "현재 보임 정보는 기존 가까운 범위 규칙에만 사용. 확률 모델에는 현재 구역·체류 시간·현재 보임 상태가 들어가지 않음"
+  }
+}

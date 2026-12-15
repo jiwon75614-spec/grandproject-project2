@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {parseForest} from '../shared/porcupine-rf.mjs';
+const directory=process.argv[2];if(!directory)throw Error('Usage: node scripts/import-porcupine-model.mjs <Python output directory>');
+const bytes=fs.readFileSync(path.join(directory,'porcupine.rf.gz')),manifest=JSON.parse(fs.readFileSync(path.join(directory,'manifest.json'),'utf8'));
+if(crypto.createHash('sha256').update(bytes).digest('hex')!==manifest.model_id)throw Error('Model hash mismatch');
+const unpacked=gunzipSync(bytes),model=parseForest(unpacked.buffer.slice(unpacked.byteOffset,unpacked.byteOffset+unpacked.byteLength));
+if(model.meta.task!=='FUTURE_VISIBILITY'||model.meta.requires_current_location!==false||model.meta.n_estimators!==200||JSON.stringify(model.meta.classes)!=='[0,1]'||model.meta.features.some(name=>/^(z_|zone|dwell|visible_now)/.test(name)))throw Error('Expected location-free visibility model');
+manifest.weathers=model.meta.weathers;
+fs.writeFileSync('shared/porcupine-model-data.mjs','export default '+JSON.stringify(bytes.toString('base64'))+';\n');
+for(const file of ['shared/porcupine-manifest.json','public/models/porcupine-manifest.json'])fs.writeFileSync(file,JSON.stringify(manifest,null,2)+'\n');
+fs.writeFileSync('public/models/porcupine.rf.gz',bytes);
+for(const [name,dest] of [['parity.json','tests/fixtures/porcupine/parity.json'],['synthetic_evaluation.csv','public/models/synthetic_evaluation.csv']])if(fs.existsSync(path.join(directory,name)))fs.copyFileSync(path.join(directory,name),dest);
+console.log('Imported Python forest '+manifest.model_id.slice(0,12));

@@ -1,0 +1,330 @@
+{
+  "provenance": {
+    "source": "OSM enclosure/building outlines and user-supplied zoo map walking spaces",
+    "reviewed_at": "2026-11-20",
+    "status": "MAP_TRACED_UNSURVEYED",
+    "note": "Centerlines traced through mapped visitor spaces; not surveyed entrance coordinates. Original OSM footways are preserved."
+  },
+  "points": {
+    "tropical_gap": [
+      37.54944,
+      127.08202
+    ],
+    "tropical_junction": [
+      37.54927,
+      127.08199
+    ],
+    "tropical_front": [
+      37.54927,
+      127.08188
+    ],
+    "north_west_a": [
+      37.54951,
+      127.082
+    ],
+    "north_west_b": [
+      37.54942,
+      127.081595
+    ],
+    "west_a": [
+      37.54935,
+      127.08155
+    ],
+    "west_b": [
+      37.54924,
+      127.08131
+    ],
+    "west_c": [
+      37.54897,
+      127.0813
+    ],
+    "west_d": [
+      37.54868,
+      127.08142
+    ],
+    "west_osm": [
+      37.5484975,
+      127.0816592
+    ],
+    "central_north": [
+      37.54908,
+      127.08205
+    ],
+    "midget_front": [
+      37.54895,
+      127.08187
+    ],
+    "central_west": [
+      37.54872,
+      127.08195
+    ],
+    "central_middle": [
+      37.5486,
+      127.08235
+    ],
+    "central_east": [
+      37.54855,
+      127.0827
+    ],
+    "east_lower": [
+      37.54845,
+      127.08285
+    ],
+    "south_east_a": [
+      37.54825,
+      127.08324
+    ],
+    "south_east_b": [
+      37.54805,
+      127.08324
+    ],
+    "south_east_c": [
+      37.54778,
+      127.08285
+    ],
+    "south_junction": [
+      37.54758,
+      127.08254
+    ],
+    "waterfowl_front": [
+      37.54925,
+      127.08227
+    ],
+    "monkey_north": [
+      37.54912,
+      127.08235
+    ],
+    "monkey_front": [
+      37.549,
+      127.08233
+    ],
+    "north_east_a": [
+      37.5492,
+      127.08285
+    ],
+    "north_east_b": [
+      37.54935,
+      127.083
+    ],
+    "north_east_c": [
+      37.54924,
+      127.08329
+    ],
+    "east_a": [
+      37.5492,
+      127.08349
+    ],
+    "east_osm": [
+      37.5489705,
+      127.0835005
+    ],
+    "east_b": [
+      37.5486,
+      127.08361
+    ],
+    "east_c": [
+      37.54835,
+      127.08363
+    ],
+    "predator_junction": [
+      37.54885,
+      127.08285
+    ],
+    "fierce_front": [
+      37.54865,
+      127.08303
+    ],
+    "predator_south": [
+      37.54842,
+      127.08309
+    ],
+    "sea_junction": [
+      37.54742,
+      127.08275
+    ],
+    "sea_front": [
+      37.54729,
+      127.08263
+    ],
+    "south_west_osm": [
+      37.5477303,
+      127.0819064
+    ],
+    "south_west_a": [
+      37.54774,
+      127.08212
+    ],
+    "south_west_b": [
+      37.5476524,
+      127.0822316
+    ],
+    "south_west_c": [
+      37.54756,
+      127.08235
+    ],
+    "herbivore_osm": [
+      37.5485696,
+      127.0818031
+    ],
+    "herbivore_front": [
+      37.5483565,
+      127.0821188
+    ],
+    "north_exit_osm": [
+      37.5501845,
+      127.0826148
+    ],
+    "north_east_entry": [
+      37.5501,
+      127.0827
+    ],
+    "north_east_entry_b": [
+      37.54985,
+      127.08278
+    ],
+    "north_east_entry_c": [
+      37.54962,
+      127.0828
+    ],
+    "north_east_entry_d": [
+      37.5494,
+      127.08279
+    ],
+    "north_east_entry_e": [
+      37.5492,
+      127.08265
+    ],
+    "north_west_a2": [
+      37.54951,
+      127.08195
+    ],
+    "north_west_a3": [
+      37.549515,
+      127.08182
+    ],
+    "north_west_a4": [
+      37.54948,
+      127.08168
+    ],
+    "west_a2": [
+      37.54932,
+      127.08139
+    ],
+    "west_c2": [
+      37.54875,
+      127.0814
+    ]
+  },
+  "walks": [
+    [
+      "north_exit_osm",
+      "north_east_entry",
+      "north_east_entry_b",
+      "north_east_entry_c",
+      "north_east_entry_d",
+      "north_east_entry_e",
+      "monkey_north"
+    ],
+    [
+      "tropical_junction",
+      "tropical_front"
+    ],
+    [
+      "tropical_gap",
+      "north_west_a",
+      "north_west_a2",
+      "north_west_a3",
+      "north_west_a4",
+      "north_west_b",
+      "west_a",
+      "west_a2",
+      "west_b",
+      "west_c",
+      "west_c2",
+      "west_d",
+      "west_osm"
+    ],
+    [
+      "central_north",
+      "midget_front",
+      "central_west",
+      "central_middle",
+      "central_east",
+      "east_lower",
+      "south_east_a",
+      "south_east_b",
+      "south_east_c",
+      "south_junction"
+    ],
+    [
+      "tropical_junction",
+      "waterfowl_front",
+      "monkey_north",
+      "monkey_front"
+    ],
+    [
+      "central_north",
+      "monkey_north"
+    ],
+    [
+      "monkey_front",
+      "central_middle"
+    ],
+    [
+      "monkey_north",
+      "north_east_a",
+      "north_east_b",
+      "north_east_c",
+      "east_a",
+      "east_osm",
+      "east_b",
+      "east_c",
+      "south_east_b"
+    ],
+    [
+      "monkey_front",
+      "predator_junction",
+      "fierce_front",
+      "predator_south",
+      "south_east_a"
+    ],
+    [
+      "predator_junction",
+      "north_east_a"
+    ],
+    [
+      "central_east",
+      "fierce_front"
+    ],
+    [
+      "west_osm",
+      "herbivore_osm"
+    ],
+    [
+      "south_junction",
+      "sea_junction",
+      "sea_front"
+    ],
+    [
+      "south_west_osm",
+      "south_west_a",
+      "south_west_b",
+      "south_west_c",
+      "south_junction"
+    ],
+    [
+      "tropical_gap",
+      "tropical_junction",
+      "central_north"
+    ]
+  ],
+  "destinations": {
+    "midget": "midget_front",
+    "tropical": "tropical_front",
+    "waterfowl": "waterfowl_front",
+    "monkey": "monkey_front",
+    "fierce": "fierce_front",
+    "sea": "sea_front",
+    "herbivore": "herbivore_front"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "rules-1.0",
+  "timezone": "Asia/Seoul",
+  "viewing_hours": {"open": 10, "close": 17},
+  "persistence": {"high_until_minutes": 10, "medium_until_minutes": 30},
+  "winter_months": [11, 12, 1, 2, 3],
+  "species": {
+    "african_porcupine": {"outdoor_min_c": 0, "scope": "OUTDOOR"},
+    "japanese_macaque": {"outdoor_min_c": null, "scope": "OUTDOOR"},
+    "rock_hyrax": {"outdoor_min_c": null, "scope": "INDOOR"}
+  },
+  "humidity_weight": 0,
+  "official_source": "https://www.sisul.or.kr/open_content/childrenpark/guidance/animal/guide.jsp",
+  "assumptions": [
+    "현재 보임 상태가 짧은 시간 유지된다는 가설이며 실제 관측으로 검증하지 않았습니다.",
+    "10분·30분은 팀이 조정할 수 있는 초기 가설이며 학습으로 얻은 경계값이 아닙니다.",
+    "현재 지역 기온을 도착 시점의 조건으로 유지하는 가정이며 미래 기상예보가 아닙니다.",
+    "습도는 함께 기록하지만 검증된 가중치가 없어 등급 계산에는 사용하지 않습니다.",
+    "실내 사육장의 온습도를 지역 관측값으로 대체하지 않습니다."
+  ]
+}

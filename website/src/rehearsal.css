@@ -1,0 +1,23 @@
+.spot-rehearsal {height:100dvh;overflow:auto;color:var(--spot-ink)}
+.spot-rehearsal header {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,36px);border-bottom:1px solid var(--spot-grid)}
+.spot-rehearsal header a {display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--spot-dark)}
+.spot-rehearsal-body {width:min(1080px,100%);margin:auto;padding:clamp(18px,4vw,45px)}
+.spot-rehearsal h1,.spot-rehearsal h2 {font-family:var(--spot-display);color:var(--spot-dark)}
+.spot-rehearsal h1 {margin:0 0 15px;font-size:clamp(1.6rem,4vw,2.5rem)}
+.spot-rehearsal-controls {display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;margin-bottom:18px}
+.spot-rehearsal-controls label {display:grid;gap:5px;font-size:.88rem;font-weight:700;min-width:0}
+.spot-rehearsal-controls input {max-width:100%;border:1px solid var(--spot-grid);background:#fff;border-radius:9px;padding:6px;font-size:.82rem}
+.spot-rehearsal-controls p {flex:0 0 100%;margin:0;color:var(--spot-muted)}
+.spot-rehearsal-grid {display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:18px;align-items:start}
+.spot-rehearsal video,.spot-rehearsal-placeholder {display:block;width:100%;aspect-ratio:16/9;max-height:64dvh;background:#182b23;border-radius:16px}
+.spot-rehearsal-placeholder {display:grid;align-content:center;justify-items:center;gap:8px;padding:18px;text-align:center;color:#fefcf7}
+.spot-rehearsal-result {display:grid;gap:10px;border:1px solid var(--spot-grid);border-radius:16px;padding:16px;background:#fffdf8}
+.spot-rehearsal-result h2 {margin:0;font-size:1.4rem}
+.spot-rehearsal-observation,.spot-rehearsal-forecast {display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:#edf6eb;color:var(--spot-dark)}
+.spot-rehearsal-observation strong {font-size:1.45rem}
+.spot-rehearsal-forecast {background:var(--band-bg);color:var(--band-ink)}
+.spot-rehearsal-forecast strong {font:2.6rem/1.05 var(--spot-display)}
+.spot-rehearsal-result p {color:var(--spot-muted);font-size:.8rem;line-height:1.4}
+@media(max-width:660px) {
+ .spot-rehearsal-grid {grid-template-columns:minmax(0,1fr)}
+}

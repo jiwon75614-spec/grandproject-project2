@@ -1,0 +1,50 @@
+{
+  "generator_language": "Python",
+  "model_id": "c146e1dd166d89eb9545ecde08bfa11bdf545146947530adaf5e0c83586581e6",
+  "created_at": "2026-11-20T13:45:56.016811+00:00",
+  "data_kind": "HYPOTHETICAL_SCENARIO",
+  "scenario_rows": 2187,
+  "rows_per_variant": 729,
+  "threshold_variants": [
+    {
+      "name": "current",
+      "short_minutes": 10,
+      "medium_minutes": 30,
+      "changed_rows": 0,
+      "counts": {
+        "LOW": 225,
+        "HIGH": 72,
+        "MEDIUM": 72,
+        "UNKNOWN": 360
+      }
+    },
+    {
+      "name": "shorter",
+      "short_minutes": 5,
+      "medium_minutes": 15,
+      "changed_rows": 120,
+      "counts": {
+        "LOW": 177,
+        "HIGH": 48,
+        "MEDIUM": 48,
+        "UNKNOWN": 456
+      }
+    },
+    {
+      "name": "longer",
+      "short_minutes": 15,
+      "medium_minutes": 45,
+      "changed_rows": 72,
+      "counts": {
+        "LOW": 249,
+        "HIGH": 96,
+        "MEDIUM": 72,
+        "UNKNOWN": 312
+      }
+    }
+  ],
+  "training_observations": 0,
+  "empirical_accuracy": null,
+  "humidity_used": false,
+  "note": "변경 건수는 가정 조건에서 기준을 바꿨을 때 결과가 달라진 수이며 실제 정확도가 아닙니다."
+}

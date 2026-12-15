@@ -1,0 +1,20 @@
+services:
+  analyzer:
+    build:
+      context: ..
+      dockerfile: analysis-server/Dockerfile
+      args:
+        TORCH_INDEX: "${SPOT_TORCH_INDEX:-https://download.pytorch.org/whl/cpu}"
+    init: true
+    user: "${SPOT_ANALYSIS_UID:-1000}:${SPOT_ANALYSIS_GID:-1000}"
+    stop_grace_period: 70s
+    environment:
+      SPOT_ANALYSIS_DEVICE: "${SPOT_ANALYSIS_DEVICE:-cpu}"
+    command: ["--camera", "/inputs/porcupine.mp4", "--zones", "/inputs/zones.json", "--weights", "/inputs/MDV6-yolov10-e-1280.pt", "--credential-file", "/run/secrets/spot_device"]
+    volumes:
+      - ./inputs:/inputs:ro
+    secrets:
+      - spot_device
+secrets:
+  spot_device:
+    file: ./secrets/spot-device.json

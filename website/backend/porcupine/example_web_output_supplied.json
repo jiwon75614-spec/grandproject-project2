@@ -1,0 +1,47 @@
+[
+  {
+    "animal": "아프리카 포큐파인",
+    "now_zone": "벽쪽모래",
+    "arrive_in_min": 10,
+    "now_weather": "흐림",
+    "forecast_weather": "흐림",
+    "visible_prob": 0.61,
+    "zone_probs": {
+      "굴입구": 0.2,
+      "벽쪽모래": 0.52,
+      "덤불더미": 0.02,
+      "타이어은신처": 0.19,
+      "관람창앞": 0.07
+    }
+  },
+  {
+    "animal": "아프리카 포큐파인",
+    "now_zone": "벽쪽모래",
+    "arrive_in_min": 10,
+    "now_weather": "비",
+    "forecast_weather": "비",
+    "visible_prob": 0.36,
+    "zone_probs": {
+      "굴입구": 0.23,
+      "벽쪽모래": 0.21,
+      "덤불더미": 0.13,
+      "타이어은신처": 0.41,
+      "관람창앞": 0.01
+    }
+  },
+  {
+    "animal": "아프리카 포큐파인",
+    "now_zone": "벽쪽모래",
+    "arrive_in_min": 10,
+    "now_weather": "맑음",
+    "forecast_weather": "맑음",
+    "visible_prob": 0.89,
+    "zone_probs": {
+      "굴입구": 0.09,
+      "벽쪽모래": 0.84,
+      "덤불더미": 0.03,
+      "타이어은신처": 0.03,
+      "관람창앞": 0.02
+    }
+  }
+]

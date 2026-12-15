@@ -1,0 +1,130 @@
+{
+  "updated": "2026-11-22T14:38:51.473",
+  "visible": false,
+  "animals": [
+    {
+      "id": "A",
+      "visible": false,
+      "zone": "타이어은신처",
+      "hidden_probs": {
+        "굴입구": 0.22,
+        "타이어은신처": 0.78
+      },
+      "hidden_for_sec": 28,
+      "zone_basis": "ESTIMATED_HIDDEN",
+      "last_observed_zone": "덤불더미",
+      "last_seen_at": "2026-11-22T14:37:41.323",
+      "last_seen_sec_ago": 64.4,
+      "last_seen_point": [
+        299.1,
+        449.1
+      ],
+      "estimated_hidden_zone": "타이어은신처",
+      "position_confidence": 0.78,
+      "current_zone_dwell_sec": 28,
+      "zone_seconds": {
+        "observed": {
+          "벽쪽모래": 96.3,
+          "덤불더미": 81.1
+        },
+        "estimated": {
+          "굴입구": 84.3,
+          "타이어은신처": 28.2
+        }
+      },
+      "flags": [
+        "SEGMENT_BOUNDARY"
+      ]
+    },
+    {
+      "id": "B",
+      "visible": false,
+      "zone": "타이어은신처",
+      "hidden_probs": {
+        "굴입구": 0.03,
+        "타이어은신처": 0.97
+      },
+      "hidden_for_sec": 43,
+      "zone_basis": "ESTIMATED_HIDDEN",
+      "last_observed_zone": "관람창앞",
+      "last_seen_at": "2026-11-22T14:37:28.002",
+      "last_seen_sec_ago": 77.6,
+      "last_seen_point": [
+        1076.7,
+        444.3
+      ],
+      "estimated_hidden_zone": "타이어은신처",
+      "position_confidence": 0.97,
+      "current_zone_dwell_sec": 43,
+      "zone_seconds": {
+        "observed": {
+          "관람창앞": 48.3
+        },
+        "estimated": {
+          "굴입구": 198.5,
+          "타이어은신처": 43.0
+        }
+      },
+      "flags": [
+        "SEGMENT_BOUNDARY"
+      ]
+    }
+  ],
+  "state": {
+    "zone_A": "타이어은신처",
+    "zone_B": "타이어은신처",
+    "prev_zone_A": "덤불더미",
+    "dwell_A": 0,
+    "recent_visible_ratio": 0.61
+  },
+  "schema": "spot-live-state/2",
+  "seq": 42,
+  "session_id": "20261122T143354-823607",
+  "source": {
+    "type": "RECORDED_VIDEO",
+    "label": "porcupine_demo.mp4",
+    "pace": "realtime",
+    "video_time_sec": 289.8,
+    "video_duration_sec": 293.7,
+    "frame_index": null,
+    "segment_index": 19,
+    "segment_count": 20
+  },
+  "analysis": {
+    "status": "ENDED",
+    "note": "녹화 영상 재생이 끝났습니다",
+    "detector": "MegaDetector V6 (MDV6-yolov10-e)",
+    "detector_mode": "LIVE_INFERENCE",
+    "conf_threshold": 0.3,
+    "frame_interval_sec": 1.0,
+    "frames_processed": 41,
+    "last_frame_at": "2026-11-22T14:38:45.747",
+    "infer_sec": 5.725,
+    "animal_boxes": 0
+  },
+  "tracking": {
+    "confidence": 0.78,
+    "position_confidence": {
+      "A": 0.78,
+      "B": 0.97
+    },
+    "uncertain": true,
+    "flags": [
+      "SEGMENT_BOUNDARY"
+    ],
+    "visibility_basis": "NOT_DETECTED",
+    "location_estimated": true,
+    "boxes_in_frame": 0,
+    "lost_grace_sec": 30,
+    "hidden_zones": [
+      "굴입구",
+      "타이어은신처"
+    ]
+  },
+  "visibility": {
+    "recent_ratio_30min": 0.61,
+    "recent_ratio_5min": 0.61,
+    "basis": "tracker.history, 분석한 프레임 단위"
+  },
+  "last_observed_at": "2026-11-22T14:37:41.323"
+}

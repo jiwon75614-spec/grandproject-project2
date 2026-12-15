@@ -1,0 +1,9 @@
+{
+  "updated": "demo",
+  "visible": false,
+  "animals": [
+    {"id": "A", "visible": false, "zone": "굴입구", "hidden_probs": {"굴입구": 0.82, "타이어은신처": 0.18}, "hidden_for_sec": 2400},
+    {"id": "B", "visible": false, "zone": "굴입구", "hidden_probs": {"굴입구": 0.75, "타이어은신처": 0.25}, "hidden_for_sec": 2350}
+  ],
+  "state": {"zone_A": "굴입구", "zone_B": "굴입구", "prev_zone_A": "벽쪽모래", "dwell_A": 40, "recent_visible_ratio": 0.0}
+}

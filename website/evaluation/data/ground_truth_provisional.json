@@ -1,0 +1,927 @@
+{
+ "_설명": "첨부 시연 영상 기준 데이터. 5초 간격 59개 프레임. 상자 좌표는 1920x1080 원본 픽셀.",
+ "annotator": "Claude(AI) 시각 판독. 사람 검수 전 임시 기준 데이터이며, 사람이 annotation_tool.html로 확인·수정한 파일로 교체해야 정식 기준 데이터가 됨",
+ "protocol": {
+  "sampling": "0초부터 290초까지 5초 간격(59프레임), 장면 내용과 무관하게 고정 간격으로 선택",
+  "box": "포큐파인 몸과 펼친 가시를 모두 포함하는 가장 작은 직사각형. 2배 확대 격자 화면에서 20px 격자로 판독(오차 약 ±10px)",
+  "visibility": "VISIBLE: 몸의 대부분이 보임 / PARTIAL: 은신처 입구 안쪽 등에서 몸 일부만 알아볼 수 있음 / 상자 없음: 보이지 않음",
+  "visible_to_visitor": "영상이 관람창 쪽에서 찍혔으므로 화면에 보이면 관람객에게 보이는 것으로 판단",
+  "hidden_location": "안 보이는 프레임 중 같은 구간 앞뒤에서 들어가고 나오는 장면이 확인되면 DIRECT, 앞뒤 구간으로 추정하면 INFERRED",
+  "blind": "0~66초 프레임은 판독 전에 탐지 결과 일부를 본 상태였음. 나머지 프레임은 탐지 결과를 보기 전에 위치를 먼저 정함"
+ },
+ "video": {
+  "file": "포큐파인 관찰 0-15초 (18).mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_sec": 293.7
+ },
+ "frames": [
+  {
+   "t": 0,
+   "frame_index": 0,
+   "image": "f00000.jpg",
+   "animals": [
+    {
+     "box": [
+      705,
+      382,
+      777,
+      460
+     ],
+     "visibility": "VISIBLE",
+     "note": "굴입구 바로 앞에서 나오는 중"
+    }
+   ]
+  },
+  {
+   "t": 5,
+   "frame_index": 150,
+   "image": "f00150.jpg",
+   "animals": [
+    {
+     "box": [
+      760,
+      395,
+      860,
+      480
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 10,
+   "frame_index": 300,
+   "image": "f00300.jpg",
+   "animals": [
+    {
+     "box": [
+      900,
+      400,
+      1048,
+      487
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 15,
+   "frame_index": 450,
+   "image": "f00450.jpg",
+   "animals": [
+    {
+     "box": [
+      975,
+      400,
+      1123,
+      490
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 20,
+   "frame_index": 600,
+   "image": "f00600.jpg",
+   "animals": [
+    {
+     "box": [
+      899,
+      400,
+      1005,
+      555
+     ],
+     "visibility": "VISIBLE",
+     "note": "가시 세움"
+    }
+   ]
+  },
+  {
+   "t": 25,
+   "frame_index": 750,
+   "image": "f00750.jpg",
+   "animals": [
+    {
+     "box": [
+      828,
+      395,
+      958,
+      520
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 30,
+   "frame_index": 900,
+   "image": "f00900.jpg",
+   "animals": [
+    {
+     "box": [
+      723,
+      358,
+      803,
+      458
+     ],
+     "visibility": "VISIBLE",
+     "note": "굴입구 앞"
+    }
+   ]
+  },
+  {
+   "t": 35,
+   "frame_index": 1050,
+   "image": "f01050.jpg",
+   "animals": [
+    {
+     "box": [
+      1005,
+      435,
+      1140,
+      595
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 40,
+   "frame_index": 1200,
+   "image": "f01200.jpg",
+   "animals": [
+    {
+     "box": [
+      925,
+      485,
+      1115,
+      705
+     ],
+     "visibility": "VISIBLE",
+     "note": "가시 펼침"
+    }
+   ]
+  },
+  {
+   "t": 45,
+   "frame_index": 1350,
+   "image": "f01350.jpg",
+   "animals": [
+    {
+     "box": [
+      892,
+      497,
+      1093,
+      740
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 50,
+   "frame_index": 1500,
+   "image": "f01500.jpg",
+   "animals": [
+    {
+     "box": [
+      1115,
+      505,
+      1245,
+      620
+     ],
+     "visibility": "VISIBLE",
+     "note": "그루터기 옆, 일부 가림"
+    }
+   ]
+  },
+  {
+   "t": 55,
+   "frame_index": 1650,
+   "image": "f01650.jpg",
+   "animals": [
+    {
+     "box": [
+      945,
+      535,
+      1100,
+      710
+     ],
+     "visibility": "VISIBLE",
+     "note": "나뭇가지에 일부 가림"
+    }
+   ]
+  },
+  {
+   "t": 60,
+   "frame_index": 1800,
+   "image": "f01800.jpg",
+   "animals": [
+    {
+     "box": [
+      635,
+      530,
+      840,
+      735
+     ],
+     "visibility": "PARTIAL",
+     "note": "바위 뒤·나뭇가지 사이, 가시만 크게 보임"
+    }
+   ]
+  },
+  {
+   "t": 65,
+   "frame_index": 1950,
+   "image": "f01950.jpg",
+   "animals": [
+    {
+     "box": [
+      935,
+      530,
+      1095,
+      685
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 70,
+   "frame_index": 2100,
+   "image": "f02100.jpg",
+   "animals": [
+    {
+     "box": [
+      1060,
+      505,
+      1235,
+      665
+     ],
+     "visibility": "VISIBLE",
+     "note": "가시 펼침, 흐림"
+    }
+   ]
+  },
+  {
+   "t": 75,
+   "frame_index": 2250,
+   "image": "f02250.jpg",
+   "animals": [
+    {
+     "box": [
+      1385,
+      490,
+      1545,
+      615
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 80,
+   "frame_index": 2400,
+   "image": "f02400.jpg",
+   "animals": [
+    {
+     "box": [
+      1400,
+      504,
+      1570,
+      644
+     ],
+     "visibility": "VISIBLE",
+     "note": "보정 효과가 강한 구간"
+    }
+   ]
+  },
+  {
+   "t": 85,
+   "frame_index": 2550,
+   "image": "f02550.jpg",
+   "animals": [
+    {
+     "box": [
+      1000,
+      495,
+      1175,
+      605
+     ],
+     "visibility": "VISIBLE",
+     "note": "보정 효과가 강한 구간"
+    }
+   ]
+  },
+  {
+   "t": 90,
+   "frame_index": 2700,
+   "image": "f02700.jpg",
+   "animals": [
+    {
+     "box": [
+      722,
+      410,
+      792,
+      500
+     ],
+     "visibility": "VISIBLE",
+     "note": "굴입구"
+    }
+   ]
+  },
+  {
+   "t": 95,
+   "frame_index": 2850,
+   "image": "f02850.jpg",
+   "animals": [
+    {
+     "box": [
+      710,
+      410,
+      780,
+      502
+     ],
+     "visibility": "VISIBLE",
+     "note": "굴입구"
+    }
+   ]
+  },
+  {
+   "t": 100,
+   "frame_index": 3000,
+   "image": "f03000.jpg",
+   "animals": [
+    {
+     "box": [
+      745,
+      424,
+      830,
+      509
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 105,
+   "frame_index": 3150,
+   "image": "f03150.jpg",
+   "animals": [
+    {
+     "box": [
+      825,
+      430,
+      950,
+      520
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 110,
+   "frame_index": 3300,
+   "image": "f03300.jpg",
+   "animals": [
+    {
+     "box": [
+      878,
+      435,
+      993,
+      530
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 115,
+   "frame_index": 3450,
+   "image": "f03450.jpg",
+   "animals": [
+    {
+     "box": [
+      730,
+      395,
+      800,
+      490
+     ],
+     "visibility": "VISIBLE",
+     "note": "굴입구로 들어가는 중"
+    }
+   ]
+  },
+  {
+   "t": 120,
+   "frame_index": 3600,
+   "image": "f03600.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "DIRECT",
+    "note": "115초에 담장 구멍으로 들어가고 125·130초에 구멍 안쪽에서 가시가 보임(같은 구간)"
+   }
+  },
+  {
+   "t": 125,
+   "frame_index": 3750,
+   "image": "f03750.jpg",
+   "animals": [
+    {
+     "box": [
+      690,
+      408,
+      775,
+      493
+     ],
+     "visibility": "PARTIAL",
+     "note": "굴입구 안쪽, 가시 일부"
+    }
+   ]
+  },
+  {
+   "t": 130,
+   "frame_index": 3900,
+   "image": "f03900.jpg",
+   "animals": [
+    {
+     "box": [
+      675,
+      440,
+      740,
+      475
+     ],
+     "visibility": "PARTIAL",
+     "note": "굴입구 안쪽에 가시 끝만 조금"
+    }
+   ]
+  },
+  {
+   "t": 135,
+   "frame_index": 4050,
+   "image": "f04050.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "DIRECT",
+    "note": "125·130초에 같은 구간에서 구멍 안쪽 가시가 보임"
+   }
+  },
+  {
+   "t": 140,
+   "frame_index": 4200,
+   "image": "f04200.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "앞뒤 구간(125~130초, 170~175초)에서 굴에 있음. 구간 사이 시간 간격은 알 수 없음"
+   }
+  },
+  {
+   "t": 145,
+   "frame_index": 4350,
+   "image": "f04350.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "같은 이유"
+   }
+  },
+  {
+   "t": 150,
+   "frame_index": 4500,
+   "image": "f04500.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "같은 이유"
+   }
+  },
+  {
+   "t": 155,
+   "frame_index": 4650,
+   "image": "f04650.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "같은 이유"
+   }
+  },
+  {
+   "t": 160,
+   "frame_index": 4800,
+   "image": "f04800.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "같은 이유"
+   }
+  },
+  {
+   "t": 165,
+   "frame_index": 4950,
+   "image": "f04950.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "같은 이유"
+   }
+  },
+  {
+   "t": 170,
+   "frame_index": 5100,
+   "image": "f05100.jpg",
+   "animals": [
+    {
+     "box": [
+      712,
+      380,
+      745,
+      440
+     ],
+     "visibility": "PARTIAL",
+     "note": "굴입구에서 머리만 내밂"
+    }
+   ]
+  },
+  {
+   "t": 175,
+   "frame_index": 5250,
+   "image": "f05250.jpg",
+   "animals": [
+    {
+     "box": [
+      700,
+      358,
+      800,
+      463
+     ],
+     "visibility": "VISIBLE",
+     "note": "굴에서 나오는 중"
+    }
+   ]
+  },
+  {
+   "t": 180,
+   "frame_index": 5400,
+   "image": "f05400.jpg",
+   "animals": [
+    {
+     "box": [
+      765,
+      360,
+      890,
+      495
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 185,
+   "frame_index": 5550,
+   "image": "f05550.jpg",
+   "animals": [
+    {
+     "box": [
+      865,
+      375,
+      1000,
+      525
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 190,
+   "frame_index": 5700,
+   "image": "f05700.jpg",
+   "animals": [
+    {
+     "box": [
+      1000,
+      400,
+      1160,
+      560
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 195,
+   "frame_index": 5850,
+   "image": "f05850.jpg",
+   "animals": [
+    {
+     "box": [
+      1200,
+      440,
+      1460,
+      620
+     ],
+     "visibility": "VISIBLE",
+     "note": "가시 펼침"
+    }
+   ]
+  },
+  {
+   "t": 200,
+   "frame_index": 6000,
+   "image": "f06000.jpg",
+   "animals": [
+    {
+     "box": [
+      1285,
+      425,
+      1590,
+      635
+     ],
+     "visibility": "VISIBLE",
+     "note": "가시 펼침"
+    }
+   ]
+  },
+  {
+   "t": 205,
+   "frame_index": 6150,
+   "image": "f06150.jpg",
+   "animals": [
+    {
+     "box": [
+      1405,
+      435,
+      1700,
+      660
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 210,
+   "frame_index": 6300,
+   "image": "f06300.jpg",
+   "animals": [
+    {
+     "box": [
+      1410,
+      447,
+      1740,
+      662
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 215,
+   "frame_index": 6450,
+   "image": "f06450.jpg",
+   "animals": [
+    {
+     "box": [
+      1430,
+      462,
+      1745,
+      670
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 220,
+   "frame_index": 6600,
+   "image": "f06600.jpg",
+   "animals": [
+    {
+     "box": [
+      740,
+      498,
+      1105,
+      683
+     ],
+     "visibility": "VISIBLE",
+     "note": "덤불 위, 가시 펼침"
+    }
+   ]
+  },
+  {
+   "t": 225,
+   "frame_index": 6750,
+   "image": "f06750.jpg",
+   "animals": [
+    {
+     "box": [
+      360,
+      462,
+      570,
+      672
+     ],
+     "visibility": "VISIBLE",
+     "note": "타이어 돔 입구"
+    }
+   ]
+  },
+  {
+   "t": 230,
+   "frame_index": 6900,
+   "image": "f06900.jpg",
+   "animals": [
+    {
+     "box": [
+      380,
+      475,
+      565,
+      695
+     ],
+     "visibility": "VISIBLE",
+     "note": "타이어 돔 입구"
+    }
+   ]
+  },
+  {
+   "t": 235,
+   "frame_index": 7050,
+   "image": "f07050.jpg",
+   "animals": [
+    {
+     "box": [
+      335,
+      525,
+      490,
+      645
+     ],
+     "visibility": "PARTIAL",
+     "note": "타이어 돔으로 들어가는 중"
+    }
+   ]
+  },
+  {
+   "t": 240,
+   "frame_index": 7200,
+   "image": "f07200.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "DIRECT",
+    "note": "235초에 같은 구간에서 타이어 돔으로 들어감"
+   }
+  },
+  {
+   "t": 245,
+   "frame_index": 7350,
+   "image": "f07350.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "INFERRED",
+    "note": "앞 구간 끝에 돔 안, 다음 구간 255초에 돔 안쪽 가시가 보임"
+   }
+  },
+  {
+   "t": 250,
+   "frame_index": 7500,
+   "image": "f07500.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "INFERRED",
+    "note": "같은 이유"
+   }
+  },
+  {
+   "t": 255,
+   "frame_index": 7650,
+   "image": "f07650.jpg",
+   "animals": [
+    {
+     "box": [
+      330,
+      530,
+      405,
+      600
+     ],
+     "visibility": "PARTIAL",
+     "note": "타이어 돔 안쪽에 가시 일부"
+    }
+   ]
+  },
+  {
+   "t": 260,
+   "frame_index": 7800,
+   "image": "f07800.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "DIRECT",
+    "note": "255초(같은 구간)에 돔 안쪽 가시가 보임"
+   }
+  },
+  {
+   "t": 265,
+   "frame_index": 7950,
+   "image": "f07950.jpg",
+   "animals": [],
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "DIRECT",
+    "note": "270초(같은 구간)에 돔에서 나옴"
+   }
+  },
+  {
+   "t": 270,
+   "frame_index": 8100,
+   "image": "f08100.jpg",
+   "animals": [
+    {
+     "box": [
+      335,
+      510,
+      440,
+      640
+     ],
+     "visibility": "VISIBLE",
+     "note": "타이어 돔에서 나오는 중"
+    }
+   ]
+  },
+  {
+   "t": 275,
+   "frame_index": 8250,
+   "image": "f08250.jpg",
+   "animals": [
+    {
+     "box": [
+      445,
+      490,
+      640,
+      680
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  },
+  {
+   "t": 280,
+   "frame_index": 8400,
+   "image": "f08400.jpg",
+   "animals": [
+    {
+     "box": [
+      605,
+      545,
+      845,
+      735
+     ],
+     "visibility": "VISIBLE",
+     "note": "우산대와 바위 사이, 일부 가림"
+    }
+   ]
+  },
+  {
+   "t": 285,
+   "frame_index": 8550,
+   "image": "f08550.jpg",
+   "animals": [
+    {
+     "box": [
+      695,
+      520,
+      995,
+      720
+     ],
+     "visibility": "VISIBLE",
+     "note": "덤불 위"
+    }
+   ]
+  },
+  {
+   "t": 290,
+   "frame_index": 8700,
+   "image": "f08700.jpg",
+   "animals": [
+    {
+     "box": [
+      770,
+      520,
+      1075,
+      720
+     ],
+     "visibility": "VISIBLE"
+    }
+   ]
+  }
+ ]
+}

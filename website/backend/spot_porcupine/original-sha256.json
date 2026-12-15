@@ -1,0 +1,7 @@
+{
+  "predict.py": "4b66bbb3a424b0d83438dc2deabc7f638c5332fbd08153711ce5131dc000dfc1",
+  "porcupine_model.joblib": "98a6445979655b719f964a14055b6394116d524d41c1e0a4f735c99b1dc31444",
+  "demo_live_state.json": "53c4e69eb9728acff3509b29b4287a3628e94fb372413f89ef33ce466b67af7f",
+  "example_web_output.json": "84a905f9105bb9cdf2846e6e8105ce66c20a4296805213675d5e9baf6c855068",
+  "porcupine_service.py": "1332bceb5661da8dc8b1fa39601f1f215315f77497adf4d9e4b23e6e61dde3ba"
+}

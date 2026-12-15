@@ -1,0 +1,102 @@
+{
+  "model_id": "6f8f6b9dc7c2d891ad1489e8d645addac33aa92f3a979eecebad0bee7d6312bc",
+  "data_kind": "SYNTHETIC",
+  "dataset_rows": 25200,
+  "dataset_days": 60,
+  "train_days": 48,
+  "test_days": 12,
+  "features": [
+    "hour",
+    "n",
+    "wnow_0",
+    "wnow_1",
+    "wnow_2",
+    "warr_0",
+    "warr_1",
+    "warr_2",
+    "temp_now",
+    "humid_now",
+    "light_now",
+    "temp_arrive"
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "horizons": [
+    5,
+    10,
+    15,
+    20,
+    30
+  ],
+  "weathers": [
+    "맑음",
+    "흐림",
+    "비"
+  ],
+  "task": "FUTURE_VISIBILITY",
+  "requires_current_location": false,
+  "metrics": [
+    {
+      "N분 뒤": 5,
+      "시험쌍": 4980,
+      "시간기준_보임정확도": 0.7243,
+      "시간기준_Brier": 0.194,
+      "환경포함_보임정확도": 0.7,
+      "환경포함_Brier": 0.2122
+    },
+    {
+      "N분 뒤": 10,
+      "시험쌍": 4920,
+      "시간기준_보임정확도": 0.7191,
+      "시간기준_Brier": 0.1939,
+      "환경포함_보임정확도": 0.6961,
+      "환경포함_Brier": 0.2171
+    },
+    {
+      "N분 뒤": 15,
+      "시험쌍": 4860,
+      "시간기준_보임정확도": 0.7243,
+      "시간기준_Brier": 0.1934,
+      "환경포함_보임정확도": 0.6905,
+      "환경포함_Brier": 0.221
+    },
+    {
+      "N분 뒤": 20,
+      "시험쌍": 4800,
+      "시간기준_보임정확도": 0.7258,
+      "시간기준_Brier": 0.1928,
+      "환경포함_보임정확도": 0.6829,
+      "환경포함_Brier": 0.2203
+    },
+    {
+      "N분 뒤": 30,
+      "시험쌍": 4680,
+      "시간기준_보임정확도": 0.7297,
+      "시간기준_Brier": 0.1915,
+      "환경포함_보임정확도": 0.6938,
+      "환경포함_Brier": 0.2175
+    },
+    {
+      "N분 뒤": "비 관련 상황만",
+      "시험쌍": 8532,
+      "시간기준_보임정확도": 0.773,
+      "시간기준_Brier": 0.1615,
+      "환경포함_보임정확도": 0.8855,
+      "환경포함_Brier": 0.0926
+    }
+  ],
+  "compressed_bytes": 2729014,
+  "raw_bytes": 9378664,
+  "node_count": 360562,
+  "leaf_count": 180381,
+  "generator": "train_export.py",
+  "parameters": {
+    "n_estimators": 200,
+    "min_samples_leaf": 40,
+    "max_depth": 16,
+    "max_features": null,
+    "random_state": 0
+  }
+}

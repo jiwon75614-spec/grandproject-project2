@@ -1,0 +1,17 @@
+{
+  "name": "wander-to-wonder",
+  "main": "worker/dev-entry.mjs",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wander-local",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "vars": {
+    "PORCUPINE_SERVICE_ENABLED": "1",
+    "PORCUPINE_NATIVE_ENABLED": "1"
+  }
+}

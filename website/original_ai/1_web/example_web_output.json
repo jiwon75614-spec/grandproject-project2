@@ -1,0 +1,11 @@
+{
+  "animal": "아프리카 포큐파인",
+  "visible_now": false,
+  "camera_connected": false,
+  "feeding_soon": true,
+  "pilot": true,
+  "arrive_in_min": 12,
+  "forecast_weather": "흐림",
+  "visible_prob": 0.74,
+  "message": null
+}

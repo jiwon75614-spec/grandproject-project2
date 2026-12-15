@@ -1,0 +1,372 @@
+[
+  {
+    "animal_id": "alpaca",
+    "name_ko": "알파카",
+    "image": "/images/alpaca.jpg",
+    "author": "KKPCW",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alpaca_in_Higashiyama_Zoo_-_1.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "asian_elephant",
+    "name_ko": "아시아코끼리",
+    "image": "/images/asian_elephant.jpg",
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_%28Bandipur%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "asiatic_black_bear",
+    "name_ko": "반달가슴곰",
+    "image": "/images/asiatic_black_bear.jpg",
+    "author": "Guérin Nicolas",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_3_%28Wroclaw_zoo%29.JPG",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "ball_python",
+    "name_ko": "볼파이톤",
+    "image": "/images/ball_python.jpg",
+    "author": "HCA",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ball_python_lucy.JPG",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "bearded_dragon",
+    "name_ko": "턱수염도마뱀",
+    "image": "/images/bearded_dragon.jpg",
+    "author": "Frank C. Müller",
+    "license": "CC BY-SA 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bartagame_%28fcm%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "black_backed_jackal",
+    "name_ko": "검은등자칼",
+    "image": "/images/black_backed_jackal.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:135_Black-backed_jackal_hunting_for_food_at_Cape_cross_Photo_by_Giles_Laurent.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "blue_tongued_skink",
+    "name_ko": "블루텅스킨크",
+    "image": "/images/blue_tongued_skink.jpg",
+    "author": "Doug Beckers",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tiliqua_scincoides_tongue.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "brazilian_porcupine",
+    "name_ko": "트리포큐파인",
+    "image": "/images/brazilian_porcupine.jpg",
+    "author": "Wikinoobie1",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Prehensile-tailed_porcupine.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "common_marmoset",
+    "name_ko": "코먼마모셋",
+    "image": "/images/common_marmoset.jpg",
+    "author": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fb%C3%BCschelaffe_%28Callithrix_jacchus%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "corn_snake",
+    "name_ko": "콘스네이크",
+    "image": "/images/corn_snake.jpg",
+    "author": "Ethan Porcaro",
+    "license": "CC0 1.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CornSnake.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "african_porcupine",
+    "name_ko": "아프리카포큐파인",
+    "image": "/images/crested_porcupine.jpg",
+    "author": "Quartl",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hystrix_cristata_qtl1.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "rabbit",
+    "name_ko": "토끼",
+    "image": "/images/domestic_rabbit.jpg",
+    "author": "Friedrich Haag",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Heimtier_004_2023_08_26.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "donkey",
+    "name_ko": "당나귀",
+    "image": "/images/donkey.jpg",
+    "author": "Adrian Pingstone",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly%2C_North_Devon%2C_England.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly%2C_North_Devon%2C_England.jpg#Licensing",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "eurasian_lynx",
+    "name_ko": "스라소니",
+    "image": "/images/eurasian_lynx.jpg",
+    "author": "Aconcagua",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lynx_Nationalpark_Bayerischer_Wald_01.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "eurasian_otter",
+    "name_ko": "유라시아수달",
+    "image": "/images/eurasian_otter.jpg",
+    "author": "Bernard Landgraf",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fischotter%2C_Lutra_Lutra.JPG",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "guanaco",
+    "name_ko": "과나코",
+    "image": "/images/guanaco.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Guanaco_%28Lama_guanicoe%29_Leona_Amarga.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "japanese_macaque",
+    "name_ko": "일본원숭이",
+    "image": "/images/japanese_macaque.jpg",
+    "author": "Nasique solidaire",
+    "license": "CC0 1.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Japanese_macaque_Macaca_fuscata.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "leachianus_gecko",
+    "name_ko": "리키에너스",
+    "image": "/images/leachianus_gecko.jpg",
+    "author": "Lennart Hudel",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rhacodactylus_leachianus_33603748.jpg",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "leopard_tortoise",
+    "name_ko": "레오파드거북",
+    "image": "/images/leopard_tortoise.jpg",
+    "author": "Bernard DUPONT",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Leopard_Tortoise_%28Stigmochelys_pardalis%29_%2817331907085%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "meerkat",
+    "name_ko": "미어캣",
+    "image": "/images/meerkat.jpg",
+    "author": "MouseLord",
+    "license": "CC0 1.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Meercat.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "miniature_horse",
+    "name_ko": "미니말",
+    "image": "/images/miniature_horse.jpg",
+    "author": "Just chaos",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Miniature_Horse2.jpg",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "naked_mole_rat",
+    "name_ko": "벌거숭이두더지쥐",
+    "image": "/images/naked_mole_rat.jpg",
+    "author": "Kein keen",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Webs180130-rat.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "pancake_tortoise",
+    "name_ko": "팬케이크거북",
+    "image": "/images/pancake_tortoise.jpg",
+    "author": "Dave Pape",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Malacochersus_tornieri_-_Buffalo_Zoo.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Malacochersus_tornieri_-_Buffalo_Zoo.jpg#Licensing",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "pig_tailed_macaque",
+    "name_ko": "돼지꼬리원숭이",
+    "image": "/images/pig_tailed_macaque.jpg",
+    "author": "Mvshreeram",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Southern_Pig-tailed_Macaque_-_Shreeram_MV.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "puma",
+    "name_ko": "퓨마",
+    "image": "/images/puma.jpg",
+    "author": "National Park Service",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mountain_Lion_in_Glacier_National_Park.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Mountain_Lion_in_Glacier_National_Park.jpg#Licensing",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "red_crowned_crane",
+    "name_ko": "두루미",
+    "image": "/images/red_crowned_crane.jpg",
+    "author": "Alastair Rae",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Grus_japonensis_-Hokkaido%2C_Japan_-several-8_%281%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "red_fox",
+    "name_ko": "붉은여우",
+    "image": "/images/red_fox.jpg",
+    "author": "ClaudiaTen",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%28cropped%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "red_kangaroo",
+    "name_ko": "붉은캥거루",
+    "image": "/images/red_kangaroo.jpg",
+    "author": "Donald Hobern",
+    "license": "CC BY 4.0",
+    "source_url": "https://www.inaturalist.org/observations/194617087",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "ring_tailed_lemur",
+    "name_ko": "알락꼬리여우원숭이",
+    "image": "/images/ring_tailed_lemur.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_%28Lemur_catta%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "rock_hyrax",
+    "name_ko": "바위너구리",
+    "image": "/images/rock_hyrax.jpg",
+    "author": "Kaldari",
+    "license": "CC0 1.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rock_Hyrax_Table_Mountain.jpg",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "silvery_gibbon",
+    "name_ko": "은색기번",
+    "image": "/images/silvery_gibbon.jpg",
+    "author": "Hamas Fathani",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Moloch-20210525-Ctb.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "small_clawed_otter",
+    "name_ko": "작은발톱수달",
+    "image": "/images/small_clawed_otter.jpg",
+    "author": "Hamas Fathani",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://www.inaturalist.org/observations/142652205",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "south_american_fur_seal",
+    "name_ko": "남아메리카물개",
+    "image": "/images/south_american_fur_seal.jpg",
+    "author": "4028mdk09",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seeb%C3%A4r_s%C3%BCdamerikanisch_Zoo_Landau.JPG",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "spotted_hyena",
+    "name_ko": "점박이하이에나",
+    "image": "/images/spotted_hyena.jpg",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Spotted_hyena_%28Crocuta_crocuta%29.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "spotted_seal",
+    "name_ko": "점박이물범",
+    "image": "/images/spotted_seal.jpg",
+    "author": "NOAA Fisheries",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Spotted_seal_mother_and_pup_in_the_Bering_Sea.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Spotted_seal_mother_and_pup_in_the_Bering_Sea.jpg#Licensing",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "squirrel_monkey",
+    "name_ko": "다람쥐원숭이",
+    "image": "/images/squirrel_monkey.jpg",
+    "author": "Geoff Gallice",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mono_ardilla_-_Saimiri_sciureus.jpg",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  },
+  {
+    "animal_id": "yellow_cheeked_gibbon",
+    "name_ko": "노랑뺨기번",
+    "image": "/images/yellow_cheeked_gibbon.jpg",
+    "author": "Sancassania",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nomascus-gabriellae.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "Original reference-site resized/cropped image; displayed with CSS object-fit."
+  }
+]

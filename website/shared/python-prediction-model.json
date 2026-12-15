@@ -1,0 +1,3027 @@
+{
+  "schema_version": 1,
+  "generator": "prediction_pipeline.py",
+  "generator_language": "Python",
+  "model_kind": "RULE_BASED_HYPOTHESIS",
+  "created_at": "2026-11-20T13:45:56.016811+00:00",
+  "rules": {
+    "version": "rules-1.0",
+    "timezone": "Asia/Seoul",
+    "viewing_hours": {
+      "open": 10,
+      "close": 17
+    },
+    "persistence": {
+      "high_until_minutes": 10,
+      "medium_until_minutes": 30
+    },
+    "winter_months": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "species": {
+      "african_porcupine": {
+        "outdoor_min_c": 0,
+        "scope": "OUTDOOR"
+      },
+      "japanese_macaque": {
+        "outdoor_min_c": null,
+        "scope": "OUTDOOR"
+      },
+      "rock_hyrax": {
+        "outdoor_min_c": null,
+        "scope": "INDOOR"
+      }
+    },
+    "humidity_weight": 0,
+    "official_source": "https://www.sisul.or.kr/open_content/childrenpark/guidance/animal/guide.jsp",
+    "assumptions": [
+      "현재 보임 상태가 짧은 시간 유지된다는 가설이며 실제 관측으로 검증하지 않았습니다.",
+      "10분·30분은 팀이 조정할 수 있는 초기 가설이며 학습으로 얻은 경계값이 아닙니다.",
+      "현재 지역 기온을 도착 시점의 조건으로 유지하는 가정이며 미래 기상예보가 아닙니다.",
+      "습도는 함께 기록하지만 검증된 가중치가 없어 등급 계산에는 사용하지 않습니다.",
+      "실내 사육장의 온습도를 지역 관측값으로 대체하지 않습니다."
+    ]
+  },
+  "labels": {
+    "HIGH": "높음",
+    "MEDIUM": "보통",
+    "LOW": "낮음",
+    "UNKNOWN": "판단 정보 부족",
+    "CLOSED": "관람시간 외"
+  },
+  "reason_text": {
+    "HOURS": "예상 도착 시각이 동물원 기본 관람시간(10:00–17:00)을 벗어납니다.",
+    "NOTICE": "현재 전달된 관람 중단 상태를 우선 적용했습니다.",
+    "COLD": "지역 기온이 겨울철 아프리카포큐파인 야외 관람 기준(0°C 이상)보다 낮습니다.",
+    "LONG": "도착까지의 시간이 상태 유지 가설의 최대 범위를 넘어 판단을 보류했습니다.",
+    "VISIBLE": "현재 입력된 상태가 ‘보임’입니다.",
+    "SHORT": "도착까지의 시간이 짧아 현재 상태가 유지된다는 가설을 적용했습니다.",
+    "MEDIUM": "도착까지 시간이 더 남아 상태 변화 가능성을 더 크게 봤습니다.",
+    "HIDDEN": "현재 ‘안 보임’ 상태여서 도착 후에도 바로 관찰하기 어려울 수 있습니다.",
+    "UNKNOWN": "최근 보임·안 보임 상태가 없어 판단을 보류했습니다."
+  },
+  "table": {
+    "african_porcupine|VISIBLE|SHORT|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|OPEN|WINTER|NON_COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|OPEN|WINTER|UNKNOWN": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|OPEN|OTHER|COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|OPEN|OTHER|NON_COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|OPEN|OTHER|UNKNOWN": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|OPEN|OTHER|COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|VISIBLE|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|OPEN|WINTER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|OPEN|WINTER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|OPEN|OTHER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|OPEN|OTHER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|OPEN|OTHER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|OPEN|OTHER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|HIDDEN|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "COLD"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "african_porcupine|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|OPEN|WINTER|COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|OPEN|WINTER|NON_COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|OPEN|WINTER|UNKNOWN": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|OPEN|OTHER|COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|OPEN|OTHER|NON_COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|OPEN|OTHER|UNKNOWN": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|OPEN|WINTER|COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|OPEN|OTHER|COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|VISIBLE|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|OPEN|WINTER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|OPEN|WINTER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|OPEN|OTHER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|OPEN|OTHER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|OPEN|OTHER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|OPEN|OTHER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|HIDDEN|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "japanese_macaque|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|OPEN|WINTER|COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|OPEN|WINTER|NON_COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|OPEN|WINTER|UNKNOWN": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|OPEN|OTHER|COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|OPEN|OTHER|NON_COLD": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|OPEN|OTHER|UNKNOWN": [
+      "HIGH",
+      [
+        "VISIBLE",
+        "SHORT"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|OPEN|WINTER|COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|OPEN|OTHER|COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "MEDIUM",
+      [
+        "VISIBLE",
+        "MEDIUM"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|VISIBLE|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|OPEN|WINTER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|OPEN|WINTER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|OPEN|OTHER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|OPEN|OTHER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|OPEN|OTHER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|OPEN|WINTER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|OPEN|OTHER|COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "LOW",
+      [
+        "HIDDEN"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|HIDDEN|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|SHORT|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "UNKNOWN"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|MEDIUM|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|OPEN|WINTER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|OPEN|WINTER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|OPEN|WINTER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|OPEN|OTHER|COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|OPEN|OTHER|NON_COLD": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|OPEN|OTHER|UNKNOWN": [
+      "UNKNOWN",
+      [
+        "LONG"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_HOURS|WINTER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_HOURS|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_HOURS|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_HOURS|OTHER|COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_HOURS|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_HOURS|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "HOURS"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_NOTICE|WINTER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|NON_COLD": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ],
+    "rock_hyrax|UNKNOWN|LONG|CLOSED_NOTICE|OTHER|UNKNOWN": [
+      "CLOSED",
+      [
+        "NOTICE"
+      ]
+    ]
+  },
+  "training_observations": 0,
+  "empirical_accuracy": null,
+  "limitations": [
+    "실제 관측 데이터로 학습하거나 정확도를 검증하지 않았습니다.",
+    "조건 격자는 실제 관측 자료가 아닌 가정 시나리오입니다.",
+    "Python으로 실행했다는 사실 자체가 예측의 타당성을 보장하지 않습니다."
+  ],
+  "model_id": "c146e1dd166d89eb9545ecde08bfa11bdf545146947530adaf5e0c83586581e6"
+}

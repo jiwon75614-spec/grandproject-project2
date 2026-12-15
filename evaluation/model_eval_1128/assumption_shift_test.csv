@@ -1,4 +1,4 @@
-variant,n,visible_rate,acc_model,acc_persistence,acc_majority,brier_model,brier_persistence,brier_base_rate
+variant,horizon_min,visible_rate,acc_model,acc_persistence,acc_majority,brier_model,brier_persistence,brier_base_rate
 "control (same assumptions, new data)",5,26.8835,86.6345,86.5596,73.1165,0.1044,0.1344,0.1973
 "control (same assumptions, new data)",10,27.0705,81.4472,79.1572,72.9295,0.1382,0.2084,0.1981
 "control (same assumptions, new data)",30,27.4957,76.5356,65.9915,72.5043,0.1651,0.3401,0.1998

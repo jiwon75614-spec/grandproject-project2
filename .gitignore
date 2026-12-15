@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.py313/
+
+# Rolling-origin cache & temporary outputs
+.cache/
+/results/
+evaluation/synthetic_30day/results/
+
+# Secrets & environment variables
+.env
+*.key
+*secret*
+
+# Video files & raw footage (keep on team Drive, not Git)
+*.mp4
+*.mov
+*.avi
+
+# OS & Office temp files
+.DS_Store
+Thumbs.db
+~$*.xlsx

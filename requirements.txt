@@ -1,0 +1,5 @@
+# Pin scikit-learn==1.7.2 to reproduce exact 4-decimal rolling-origin Brier scores in the final report
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn==1.7.2
+pyserial>=3.5

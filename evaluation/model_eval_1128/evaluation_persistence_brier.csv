@@ -1,4 +1,4 @@
-split,n,acc_model,acc_no_habits,acc_persistence,acc_majority,brier_model,brier_persistence,brier_base_rate,acc_calibrated,brier_calibrated
+split,horizon_min,acc_model,acc_no_habits,acc_persistence,acc_majority,brier_model,brier_persistence,brier_base_rate,acc_calibrated,brier_calibrated
 chronological,5,85.3681,82.3293,86.5997,73.427,0.1152,0.134,0.1965,84.8728,0.1187
 chronological,10,78.4824,75.7724,79.0379,73.2114,0.1496,0.2096,0.1973,77.2764,0.1537
 chronological,15,74.4307,73.8546,75.1715,73.0864,0.1634,0.2483,0.1978,75.8848,0.1644

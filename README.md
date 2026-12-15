@@ -5,7 +5,8 @@ SPOT forecasts whether an African crested porcupine at Seoul Children's Grand Pa
 This repository holds the data, evaluation outputs and measurement records that the final report cites. Each folder below lists the report section it supports.
 
 - Website: https://wander-to-wonder-seoul.gladswift1024.chatgpt.site/
-- Full prototype code (website, bridge, Arduino sketches): `SPOT_Prototype_1203` — to be added by the team
+- Physical map code (Arduino sketches, laptop bridge, measurement wrapper and logs): `prototype/SPOT_Prototype_1203/`
+- Website, server and model-training code: to be added by the team
 
 ## Contents
 
@@ -16,7 +17,8 @@ This repository holds the data, evaluation outputs and measurement records that 
 | `data/synthetic/` | Simulated training data, v2 (90 days, one row per minute) | 4.1, 5.1 |
 | `evaluation/synthetic_30day/` | 30 synthetic forecast days against both baselines | 5, 6.1 |
 | `evaluation/field_first_model/` | Re-runnable field evaluation of the first (five-state) model on the 70 field pairs, with block-bootstrap CIs | 5.3 (Table 4, "First model" row) |
-| `measurement/` | Loop-logging wrapper, measurement procedure and the 15 Dec 2026 trial sheet | 3.5, 6, 7.2, Appendix B |
+| `prototype/SPOT_Prototype_1203/` | Board A and B sketches, `hardware/spot_bridge_1203.py`, `measure/` wrapper and raw loop logs of 15 Dec 2026 | 3, 6, 7.2, Appendices B and C |
+| `measurement/` | Measurement procedure (Korean) and the 15 Dec 2026 trial sheet | 6, 7.2 |
 | `appendix_B/` | Local runtime trace, 3 Dec 2026 (recorded video → server) | Appendix B, Table B1 |
 
 ## Notes on each item
@@ -36,11 +38,21 @@ This repository holds the data, evaluation outputs and measurement records that 
 - Result: accuracy 60.0%, Brier 0.217; persistence 0.357; constant 29.6% 0.204. The script reproduces the saved CSVs exactly.
 - The final pooled model (Brier 0.212) comes from `SPOT_Pooled_Model_Reproducibility.zip` — to be added by the team.
 
-**Measurement (`measurement/`)**
-- `code/spot_looplog.py` runs the unchanged bridge (`spot_bridge_1203.py`) and appends one CSV row per event to `logs/loop_log_<date>_<time>.csv`: a `poll` row about every 2 s, every board signal, and a `decision` row per button with the model percentage, LED colour, both shadow baselines and latency (button received → command sent to Board A). `README_측정절차.md` says the constant baseline is 27; the code and the report use 29.6.
-- `results/trial_sheet_20261215.xlsx`: trials from 15 Dec 2026, with a session log sheet and notes on where each value came from.
-- The phone recording of the five replays (step 3) is kept on the team drive, not here, because the zoo footage shows part of a person.
-- Raw `logs/*.csv` files, the repeated fail-safe stop test and the 65-minute unattended run — to be added.
+**Physical map and measurement (`prototype/SPOT_Prototype_1203/`, `measurement/`)**
+- `arduino/spot_board_a_1203/` reports firmware `spot-board-a-1207` (the colour scale re-fitted after the 7 Dec demo); `arduino/spot_board_b_1203/` reports `spot-board-b-1203`.
+- `measure/spot_looplog.py` runs the unchanged bridge (`hardware/spot_bridge_1203.py`) and appends one CSV row per event to `measure/logs/loop_log_<date>_<time>.csv`: a `poll` row about every 2 s, every board signal, a `decision` row per button (model percentage, LED colour, both shadow baselines, latency from button received to command sent to Board A) and `start`/`stop` rows. `README_측정절차.md` says the constant baseline is 27; the code and the report use 29.6.
+- Raw logs, 15 Dec 2026:
+
+| Log | Time | What it covers |
+|---|---|---|
+| `loop_log_20261215_110606.csv` | 11:06–11:30 | 25 normal presses, 3 rest-day presses, Wi-Fi off and 3 presses (spoken "cannot load the probability") |
+| `loop_log_20261215_114745.csv` | 11:47–11:48 | Fail-safe stop with Ctrl+C (stop logged at 11:48:22.530) |
+| `loop_log_20261215_120227.csv`, `_120358.csv` | 12:02–12:21 | One normal press each; window closed without a logged stop |
+| `loop_log_20261215_122327.csv` | 12:23–13:30 | Unattended run, 66.3 min: 1,976 polls, site reached on all 1,976, both boards connected throughout, longest gap between polls 4.7 s; 2 presses (12%, 316 and 338 ms) |
+| `loop_log_20261215_133202.csv` | 13:32–13:42 | Wi-Fi off 13:40:15–13:40:55 (yellow fail-safe), site reached again at 13:40:57 |
+
+- `measurement/trial_sheet_20261215.xlsx`: the operator's trial sheet with notes on where each value came from. Its rows 1–27 come from a run without the logger (`run_spot_1203.bat`).
+- The phone recording of the five replays is kept on the team drive, not here, because the zoo footage shows part of a person.
 
 ## Privacy
 

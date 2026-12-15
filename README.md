@@ -9,6 +9,59 @@ This repository holds the data, evaluation outputs and measurement records that 
 - Physical map code (Arduino sketches, laptop bridge, measurement wrapper and logs): `prototype/SPOT_Prototype_1203/`
 - Website, server, video analysis and model-training code: `website/`
 
+## Quick start (install and run)
+
+Tested on Windows 11 (map and bridge) and Linux (evaluation scripts). Python 3.11 or later, Node.js 22.13 or later, Arduino IDE 2.
+
+**1. Physical map (two Arduino Uno boards + laptop bridge)**
+1. Wire the boards as in `docs/wiring_diagram.jpg` (pin table in `prototype/SPOT_Prototype_1203/README_먼저읽기.md`, section 2).
+2. Upload `arduino/spot_board_a_1203/` to Board A and `arduino/spot_board_b_1203/` to Board B (Arduino IDE, board "Arduino Uno"; no extra libraries).
+3. Install and run the bridge (it reads the live site, drives both boards and speaks the percentage):
+```
+cd prototype/SPOT_Prototype_1203
+python -m pip install -r hardware/requirements.txt
+python hardware/spot_bridge_1203.py --engine edge --boost 2.5
+```
+   `python hardware/spot_bridge_1203.py --check` tests the connection to the forecast without boards; `--keys` simulates the buttons from the keyboard.
+4. To log every loop cycle instead, run `python measure/spot_looplog.py --engine edge --boost 2.5`; it writes `measure/logs/loop_log_<date>_<time>.csv`.
+
+The `.bat` files expect a Python environment in a sibling folder (`..\SPOT\.py313`) on the team laptop; the commands above work with any Python.
+
+**2. Website and forecast server**
+```
+cd website
+npm ci
+npm run dev      # local site and Worker API
+npm test         # web and server tests
+```
+See `website/README.md` for the video-analysis pipeline (`camera/`) and deployment notes.
+
+**3. Evaluation scripts**
+```
+python -m pip install -r requirements.txt
+python evaluation/field_pooled_model/field_eval_pooled.py          # Table 4 final row, Table 5 field CIs
+python evaluation/field_detection/field_detect_impact_table_d2.py   # Tables D2 and D5
+cd evaluation/field_first_model && python field_eval_deployed.py    # Table 4 first-model row
+```
+Training and the 30-day rolling-origin evaluation are described under "Notes on each item" below.
+
+## Documentation
+
+- `docs/DATASHEET.md`: sources, licences, consent, conditions, counts per class and known gaps.
+- `docs/LABELLING_PROTOCOL.md`: labelling rulebook, double-labelling procedure and column definitions.
+- `docs/wiring_diagram.jpg`: wiring of Board A and Board B. `docs/map_photo.jpg`: the finished map.
+
+## Where each part of the loop is in the code
+
+| Part | File |
+|---|---|
+| Logger | `prototype/SPOT_Prototype_1203/measure/spot_looplog.py` |
+| Non-ML baselines (persistence, constant 29.6%) | Live shadow log: `spot_looplog.py` (`shadow_pct`, `CONSTANT_PCT`); evaluation: `evaluation/field_pooled_model/field_eval_pooled.py`, `evaluation/synthetic_30day/rolling_origin_30day.py` |
+| Model training | `website/scripts/train-porcupine-pooled.py` (final model); `evaluation/synthetic_30day/rolling_origin_30day.py` |
+| Exported model | `website/shared/porcupine-hgb-model.json`, run by `website/worker/porcupine-native.mjs` |
+| Decision logic | Bridge: `prototype/SPOT_Prototype_1203/hardware/spot_bridge_1203.py`; LED rules and fail-safe: `arduino/spot_board_a_1203/spot_board_a_1203.ino`; server guards (0 °C rule, range): `website/worker/porcupine-native.mjs`, `website/worker/porcupine-service.mjs` |
+| Arduino and bridge | `prototype/SPOT_Prototype_1203/arduino/`, `prototype/SPOT_Prototype_1203/hardware/` |
+
 ## Contents
 
 | Folder | What it holds | Report section |
@@ -25,6 +78,7 @@ This repository holds the data, evaluation outputs and measurement records that 
 | `prototype/SPOT_Prototype_1203/` | Board A and B sketches, `hardware/spot_bridge_1203.py`, `measure/` wrapper and raw loop logs of 15 Dec 2026 | 3, 6, 7.2, Appendices B and C |
 | `measurement/` | Measurement procedure (Korean) and the 15 Dec 2026 trial sheet | 6, 7.2 |
 | `cad/SPOT_v6.5_90_bambu_v3/` | 3D map print files: ten Bambu Lab P1S plates (3MF), parts list and plate preview | 3.2 (Figure 3) |
+| `docs/` | Data sheet, labelling protocol, wiring diagram and map photo | 3.2, 4.2, 4.4 |
 | `appendix_B/` | `local_runtime_trace_from_report.csv`: local runtime trace, 3 Dec 2026 (recorded video → server) | Appendix B |
 
 ## Notes on each item

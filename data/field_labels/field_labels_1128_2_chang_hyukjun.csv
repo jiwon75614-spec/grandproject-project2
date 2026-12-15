@@ -1,0 +1,21 @@
+﻿idx,segment,real_time,approx_time,image,visible_count,visible_zone_1,visible_zone_2,hidden_zone_1,hidden_zone_2,uncertain,note,visibility
+0,짧은영상1,14:42:00,true,c1_0000.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+1,짧은영상1,14:43:00,true,c1_0060.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+2,짧은영상2,14:43:28,true,c2_0000.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+3,짧은영상2,14:44:28,true,c2_0060.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+13,짧은영상3,14:53:31,true,c3_0180.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+14,짧은영상3,14:54:31,true,c3_0240.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+15,짧은영상3,14:55:31,true,c3_0300.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+16,짧은영상3,14:56:31,true,c3_0360.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+36,긴영상,15:16:30,false,L_014.jpg,,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Visible
+38,긴영상,15:18:30,false,L_016.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+41,긴영상,15:21:30,false,L_019.jpg,,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Visible
+44,긴영상,15:24:30,false,L_022.jpg,,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Visible
+49,긴영상,15:29:30,false,L_027.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+66,긴영상,15:46:30,false,L_044.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+71,긴영상,15:51:30,false,L_049.jpg,0,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Hidden
+72,긴영상,15:52:30,false,L_050.jpg,,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Visible
+75,긴영상,15:55:30,false,L_053.jpg,,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Visible
+78,긴영상,15:58:30,false,L_056.jpg,,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Visible
+81,긴영상,16:01:30,false,L_059.jpg,,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Visible
+88,긴영상,16:08:30,false,L_066.jpg,,,,,,0,Binary label reconstructed from Chang Hyukjun’s reported annotation; exact count and zones not recorded here.,Visible

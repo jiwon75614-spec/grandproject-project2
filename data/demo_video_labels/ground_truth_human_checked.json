@@ -1,0 +1,939 @@
+{
+ "annotator": "사람 직접 표시 (팀원, 2026-11-28), AI 정답을 보지 않고 빈 화면에서 시작. 57/59 장면 확인(120초·155초 미확인)",
+ "protocol": {
+  "sampling": "0초부터 290초까지 5초 간격(59프레임), 장면 내용과 무관하게 고정 간격으로 선택",
+  "box": "포큐파인 몸과 가시를 포함하는 직사각형(사람이 드래그로 표시, AI 상자보다 넉넉한 편)",
+  "visibility": "VISIBLE: 몸의 대부분이 보임 / PARTIAL: 은신처 입구 안쪽 등에서 몸 일부만 알아볼 수 있음 / 상자 없음: 보이지 않음",
+  "visible_to_visitor": "영상이 관람창 쪽에서 찍혔으므로 화면에 보이면 관람객에게 보이는 것으로 판단",
+  "hidden_location": "안 보이는 프레임 중 같은 구간 앞뒤에서 들어가고 나오는 장면이 확인되면 DIRECT, 앞뒤 구간으로 추정하면 INFERRED",
+  "blind": "AI 임시 정답과 탐지 결과를 보지 않고 표시함"
+ },
+ "video": {
+  "file": "포큐파인 관찰 0-15초 (18).mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_sec": 293.7
+ },
+ "frames": [
+  {
+   "t": 0,
+   "frame_index": 0,
+   "image": "f00000.jpg",
+   "animals": [
+    {
+     "box": [
+      694,
+      331,
+      887,
+      488
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 5,
+   "frame_index": 150,
+   "image": "f00150.jpg",
+   "animals": [
+    {
+     "box": [
+      741,
+      357,
+      925,
+      548
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 10,
+   "frame_index": 300,
+   "image": "f00300.jpg",
+   "animals": [
+    {
+     "box": [
+      856,
+      349,
+      1091,
+      506
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 15,
+   "frame_index": 450,
+   "image": "f00450.jpg",
+   "animals": [
+    {
+     "box": [
+      929,
+      309,
+      1228,
+      519
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 20,
+   "frame_index": 600,
+   "image": "f00600.jpg",
+   "animals": [
+    {
+     "box": [
+      820,
+      384,
+      1084,
+      599
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 25,
+   "frame_index": 750,
+   "image": "f00750.jpg",
+   "animals": [
+    {
+     "box": [
+      792,
+      400,
+      1062,
+      537
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 30,
+   "frame_index": 900,
+   "image": "f00900.jpg",
+   "animals": [
+    {
+     "box": [
+      654,
+      342,
+      842,
+      544
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 35,
+   "frame_index": 1050,
+   "image": "f01050.jpg",
+   "animals": [
+    {
+     "box": [
+      964,
+      375,
+      1268,
+      719
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 40,
+   "frame_index": 1200,
+   "image": "f01200.jpg",
+   "animals": [
+    {
+     "box": [
+      878,
+      459,
+      1188,
+      783
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 45,
+   "frame_index": 1350,
+   "image": "f01350.jpg",
+   "animals": [
+    {
+     "box": [
+      847,
+      466,
+      1122,
+      785
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 50,
+   "frame_index": 1500,
+   "image": "f01500.jpg",
+   "animals": [
+    {
+     "box": [
+      1080,
+      446,
+      1268,
+      734
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 55,
+   "frame_index": 1650,
+   "image": "f01650.jpg",
+   "animals": [
+    {
+     "box": [
+      898,
+      482,
+      1128,
+      712
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 60,
+   "frame_index": 1800,
+   "image": "f01800.jpg",
+   "animals": [
+    {
+     "box": [
+      521,
+      526,
+      1002,
+      776
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 65,
+   "frame_index": 1950,
+   "image": "f01950.jpg",
+   "animals": [
+    {
+     "box": [
+      862,
+      466,
+      1171,
+      705
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 70,
+   "frame_index": 2100,
+   "image": "f02100.jpg",
+   "animals": [
+    {
+     "box": [
+      1035,
+      502,
+      1426,
+      765
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 75,
+   "frame_index": 2250,
+   "image": "f02250.jpg",
+   "animals": [
+    {
+     "box": [
+      1352,
+      442,
+      1583,
+      688
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 80,
+   "frame_index": 2400,
+   "image": "f02400.jpg",
+   "animals": [
+    {
+     "box": [
+      1403,
+      446,
+      1623,
+      719
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 85,
+   "frame_index": 2550,
+   "image": "f02550.jpg",
+   "animals": [
+    {
+     "box": [
+      987,
+      411,
+      1275,
+      705
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 90,
+   "frame_index": 2700,
+   "image": "f02700.jpg",
+   "animals": [
+    {
+     "box": [
+      694,
+      395,
+      929,
+      599
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 95,
+   "frame_index": 2850,
+   "image": "f02850.jpg",
+   "animals": [
+    {
+     "box": [
+      658,
+      368,
+      1011,
+      643
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 100,
+   "frame_index": 3000,
+   "image": "f03000.jpg",
+   "animals": [
+    {
+     "box": [
+      652,
+      404,
+      993,
+      570
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 105,
+   "frame_index": 3150,
+   "image": "f03150.jpg",
+   "animals": [
+    {
+     "box": [
+      818,
+      384,
+      1078,
+      705
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 110,
+   "frame_index": 3300,
+   "image": "f03300.jpg",
+   "animals": [
+    {
+     "box": [
+      871,
+      428,
+      1062,
+      635
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 115,
+   "frame_index": 3450,
+   "image": "f03450.jpg",
+   "animals": [
+    {
+     "box": [
+      696,
+      366,
+      995,
+      621
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 120,
+   "frame_index": 3600,
+   "image": "f03600.jpg",
+   "animals": [],
+   "human_checked": false,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 125,
+   "frame_index": 3750,
+   "image": "f03750.jpg",
+   "animals": [
+    {
+     "box": [
+      550,
+      362,
+      1011,
+      564
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 130,
+   "frame_index": 3900,
+   "image": "f03900.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "DIRECT",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 135,
+   "frame_index": 4050,
+   "image": "f04050.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 140,
+   "frame_index": 4200,
+   "image": "f04200.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 145,
+   "frame_index": 4350,
+   "image": "f04350.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 150,
+   "frame_index": 4500,
+   "image": "f04500.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 155,
+   "frame_index": 4650,
+   "image": "f04650.jpg",
+   "animals": [],
+   "human_checked": false
+  },
+  {
+   "t": 160,
+   "frame_index": 4800,
+   "image": "f04800.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 165,
+   "frame_index": 4950,
+   "image": "f04950.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 170,
+   "frame_index": 5100,
+   "image": "f05100.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "굴입구",
+    "basis": "DIRECT",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 175,
+   "frame_index": 5250,
+   "image": "f05250.jpg",
+   "animals": [
+    {
+     "box": [
+      665,
+      320,
+      882,
+      466
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 180,
+   "frame_index": 5400,
+   "image": "f05400.jpg",
+   "animals": [
+    {
+     "box": [
+      780,
+      377,
+      1040,
+      555
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 185,
+   "frame_index": 5550,
+   "image": "f05550.jpg",
+   "animals": [
+    {
+     "box": [
+      805,
+      357,
+      1075,
+      566
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 190,
+   "frame_index": 5700,
+   "image": "f05700.jpg",
+   "animals": [
+    {
+     "box": [
+      885,
+      391,
+      1275,
+      595
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 195,
+   "frame_index": 5850,
+   "image": "f05850.jpg",
+   "animals": [
+    {
+     "box": [
+      1135,
+      417,
+      1583,
+      643
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 200,
+   "frame_index": 6000,
+   "image": "f06000.jpg",
+   "animals": [
+    {
+     "box": [
+      1270,
+      428,
+      1738,
+      670
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 205,
+   "frame_index": 6150,
+   "image": "f06150.jpg",
+   "animals": [
+    {
+     "box": [
+      1332,
+      462,
+      1752,
+      661
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 210,
+   "frame_index": 6300,
+   "image": "f06300.jpg",
+   "animals": [
+    {
+     "box": [
+      1326,
+      419,
+      1853,
+      652
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 215,
+   "frame_index": 6450,
+   "image": "f06450.jpg",
+   "animals": [
+    {
+     "box": [
+      1346,
+      473,
+      1778,
+      870
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 220,
+   "frame_index": 6600,
+   "image": "f06600.jpg",
+   "animals": [
+    {
+     "box": [
+      554,
+      497,
+      1126,
+      870
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 225,
+   "frame_index": 6750,
+   "image": "f06750.jpg",
+   "animals": [
+    {
+     "box": [
+      215,
+      411,
+      517,
+      659
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 230,
+   "frame_index": 6900,
+   "image": "f06900.jpg",
+   "animals": [
+    {
+     "box": [
+      302,
+      400,
+      599,
+      750
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 235,
+   "frame_index": 7050,
+   "image": "f07050.jpg",
+   "animals": [
+    {
+     "box": [
+      277,
+      455,
+      530,
+      839
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 240,
+   "frame_index": 7200,
+   "image": "f07200.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "DIRECT",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 245,
+   "frame_index": 7350,
+   "image": "f07350.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 250,
+   "frame_index": 7500,
+   "image": "f07500.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 255,
+   "frame_index": 7650,
+   "image": "f07650.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "DIRECT",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 260,
+   "frame_index": 7800,
+   "image": "f07800.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 265,
+   "frame_index": 7950,
+   "image": "f07950.jpg",
+   "animals": [],
+   "human_checked": true,
+   "hidden_location": {
+    "zone": "타이어은신처",
+    "basis": "INFERRED",
+    "note": "사람 확인"
+   }
+  },
+  {
+   "t": 270,
+   "frame_index": 8100,
+   "image": "f08100.jpg",
+   "animals": [
+    {
+     "box": [
+      222,
+      457,
+      625,
+      839
+     ],
+     "visibility": "VISIBLE"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 275,
+   "frame_index": 8250,
+   "image": "f08250.jpg",
+   "animals": [
+    {
+     "box": [
+      381,
+      431,
+      645,
+      821
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 280,
+   "frame_index": 8400,
+   "image": "f08400.jpg",
+   "animals": [
+    {
+     "box": [
+      481,
+      477,
+      865,
+      799
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 285,
+   "frame_index": 8550,
+   "image": "f08550.jpg",
+   "animals": [
+    {
+     "box": [
+      681,
+      508,
+      1042,
+      708
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  },
+  {
+   "t": 290,
+   "frame_index": 8700,
+   "image": "f08700.jpg",
+   "animals": [
+    {
+     "box": [
+      796,
+      437,
+      1140,
+      672
+     ],
+     "visibility": "PARTIAL"
+    }
+   ],
+   "human_checked": true
+  }
+ ],
+ "human_checked_frames": 57
+}
